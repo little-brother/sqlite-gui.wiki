@@ -23,3 +23,6 @@ refs | Quick references. Some of rows are builded automatically by foreign keys.
 disabled | All disabled index and triggers are stored here
 cli | Succeeded queries in a terminal
 diagrams | Table's positions on diagrams
+
+# Are you need more details?
+Get into contact with me by email lb-im@ya.ru
