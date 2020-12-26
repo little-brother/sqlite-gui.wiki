@@ -24,5 +24,5 @@ disabled | All disabled index and triggers are stored here
 cli | Succeeded queries in a terminal
 diagrams | Table's positions on diagrams
 
-# Are you need more details?
+# Are you need more topics?
 Get into contact with me by email lb-im@ya.ru
