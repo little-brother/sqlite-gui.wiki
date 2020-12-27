@@ -7,8 +7,8 @@ Antiviruses don't like a small dll. This is a known [issue](https://github.com/l
 You could download [Code::Blocks 17](https://sourceforge.net/projects/codeblocks/files/Binaries/17.12/Windows/) (~200mb requires) and build dlls yourself.
 ```
 cd ./extensions
-gcc -I ../include -g -shared series.c -o series.dll -s
-gcc -I ../include -g -shared uuid.c -o uuid.dll -s
+gcc -I ../include -g -shared series.c -o series.dll -s -O
+gcc -I ../include -g -shared uuid.c -o uuid.dll -s -O
 ```
 Or simply remove these dll-s from app.
 
