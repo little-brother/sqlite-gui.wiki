@@ -1,8 +1,9 @@
-# Virus warnings 
+# Virus warnings
+Some antiviruses don't like a small dlls. This is a known [issue](https://github.com/little-brother/sqlite-gui/issues/3).
+
+Below example for [standard](https://www.sqlite.org/src/dir?ci=tip&name=ext/misc) SQLite extensions 
 * [series.dll](https://www.virustotal.com/gui/file/51ad7435b59bde8692b49260a1c29928ee3a4a65bf57818ac8ad0bd5d7fe279e/detection) - 15 warnings
 * [uuid.dll](https://www.virustotal.com/gui/file/0e3dfbc81f8969bec128c8b4bdd3059f7b0442fd827543856d1f21e953b81def/detection) - 37 warnings
-
-Antiviruses don't like a small dll. This is a known [issue](https://github.com/little-brother/sqlite-gui/issues/3).
 
 You could download [Code::Blocks 17](https://sourceforge.net/projects/codeblocks/files/Binaries/17.12/Windows/) (~200mb requires) and build dlls yourself.
 ```
