@@ -25,7 +25,22 @@ disabled | All disabled index and triggers are stored here
 cli | Succeeded queries in a terminal
 diagrams | Table's positions on diagrams
 
-`prefs.sqlite` is an attached database `preferences`. Number values of `prefs`-table are stored in memory and overrided on exit. So their editing does not affect.
+`prefs.sqlite` is always an attached database `preferences`. Number values of `prefs`-table are stored in memory and overrided on exit. So their editing does not affect.
+
+# Quick references
+If you have `id` in `table B` that referenced to a row in an another `table A` then you can view this row by `Alt + Click` with a simple preparation.
+
+Open `refs`-table in `prefs.sqlite` or input `preferences.refs` and click by it in an editor.
+Column | Description
+------------ | -------------
+dbname | Database filename e.g. test.sqlite
+schema | Schema with `table B`. Usually it is `main`.
+tblname| `Table B` name
+colname| `Table B` colname
+query | Query that will be executed by `Alt + Click`. The first column of query is a caption, and anothers are simple columns from `table A`.<br>Example: `select upper('customers'), * from "main"."customers" t where t."id" = ?1`
+
+Some of rows was builded automatically by foreign keys references.<br>
+Check [video](https://youtu.be/XL1_lFhzLKo) to see it in action.
 
 # How to build
   * sqlite3.dll + sqlite3.def
