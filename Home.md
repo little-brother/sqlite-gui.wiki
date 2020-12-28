@@ -37,10 +37,13 @@ dbname | Database filename e.g. test.sqlite
 schema | Schema with `table B`. Usually it is `main`.
 tblname| `Table B` name
 colname| `Table B` colname
-query | Query that will be executed by `Alt + Click`. The first column of query is a caption, and anothers are simple columns from `table A`.<br>Example: `select upper('customers'), * from "main"."customers" t where t."id" = ?1`
+query | Query that will be executed by `Alt + Click`. The first column of query is a caption, and anothers are columns from `table A`.<br>Example: `select upper('customers'), * from "main"."customers" t where t."id" = ?1`
 
 Some of rows was builded automatically by foreign keys references.<br>
 Check [video](https://youtu.be/XL1_lFhzLKo) to see it in action.
+
+# Data generator
+You can define your own type for dropdown box to the right of column name e.g. `animal` with values `cat`, `dog`, `hare` and `fox`. Open `generators`-table in `prefs.sqlite` or input `preferences.generators` and click by it in an editor. You need to add four rows with `type` equals to `animal` and `value` one of `cat`, `dog`, `hare` and `fox`. That's all. 
 
 # How to build
   * sqlite3.dll + sqlite3.def
