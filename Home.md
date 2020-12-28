@@ -11,7 +11,7 @@ cd extensions
 gcc -I ../include -g -shared series.c -o series.dll -s -O
 gcc -I ../include -g -shared uuid.c -o uuid.dll -s -O
 ```
-Or simply remove these dll-s from app.
+Or simply remove these dlls from app.
 
 # prefs.sqlite 
 Table | Description
