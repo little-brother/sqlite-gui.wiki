@@ -40,13 +40,14 @@ You can define your own type for dropdown box to the right of column name e.g. `
   * sqlite3.dll + sqlite3.def
     ```
     cd include
-    gcc -shared -Wl,--output-def=sqlite3.def sqlite3.c -o sqlite3.dll -DSQLITE_ENABLE_DBSTAT_VTAB -DSQLITE_ENABLE_COLUMN_METADATA -s -O
+    gcc -shared -Wl,--output-def=sqlite3.def sqlite3.c -o sqlite3.dll -DSQLITE_ENABLE_DBSTAT_VTAB -DSQLITE_ENABLE_COLUMN_METADATA -s -Os
     ```
 
  * libsqlite3.a
     ```
-    cd lib 
+    cd include 
     dlltool -d sqlite3.def -l libsqlite3.a -D sqlite3.dll
+    copy libsqlite3.a lib/libsqlite3.a
     ```
  * Extensions e.g. `json1`
     ```
