@@ -1,3 +1,8 @@
+# Distributive versions
+There are two version of app distributing as `sqlite-gui.a.b.c.zip` and `sqlite-gui.a.b.c-wf.zip`.<br>
+The `-wf` contains an additional tool [Workflow Manager](https://github.com/little-brother/sqlite-wf) and [three extensions](https://github.com/little-brother/sqlite-wf/wiki#extensions) `exec.dll`, `odbc.dll` and `transform.dll`.<br>
+If the distributive doesn't have a `odbc`-extension then `Import data via ODBC` is unavailable in GUI.
+
 # prefs.sqlite 
 Table | Description
 ------------ | -------------
@@ -30,11 +35,6 @@ Check [video](https://youtu.be/XL1_lFhzLKo) to see it in action.
 
 # Data generator
 You can define your own type for dropdown box to the right of column name e.g. `animal` with values `cat`, `dog`, `hare` and `fox`. Open `generators`-table in `prefs.sqlite` or input `preferences.generators` and click by it in an editor. You need to add four rows with `type` equals to `animal` and `value` one of `cat`, `dog`, `hare` and `fox`. That's all. 
-
-# Distributive versions
-There are two version of app distributing as `sqlite-gui.a.b.c.zip` and `sqlite-gui.a.b.c-wf.zip`.<br>
-The `-wf` contains an additional tool [Workflow Manager](https://github.com/little-brother/sqlite-wf) and [three extensions](https://github.com/little-brother/sqlite-wf/wiki#extensions) `exec.dll`, `odbc.dll` and `transform.dll`.<br>
-If the distributive doesn't have a `odbc`-extension then `Import data via ODBC` is unavailable in GUI.
 
 # How to build
   * sqlite3.dll + sqlite3.def
