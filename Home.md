@@ -1,7 +1,7 @@
 # Distributive versions
 There are two version of app distributing as `sqlite-gui.a.b.c.zip` and `sqlite-gui.a.b.c-wf.zip`.<br>
 The `-wf` contains an additional tool [Workflow Manager](https://github.com/little-brother/sqlite-wf) and [three extensions](https://github.com/little-brother/sqlite-wf/wiki#extensions) `exec.dll`, `odbc.dll` and `transform.dll`.<br>
-If the distributive doesn't have a `odbc`-extension then `Import data via ODBC` is unavailable in GUI.
+If the distributive doesn't have a `odbc`-extension then `Import via ODBC` is unavailable in GUI.
 
 # prefs.sqlite 
 Table | Description
