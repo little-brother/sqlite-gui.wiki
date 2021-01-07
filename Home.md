@@ -10,17 +10,17 @@ The data similar to below will be considered as two line `B` and `D` with dots (
 
 | A | B | C | D |
 |---|----|---|---|
-|1| 10 | text1 |100 |
-|2| NULL | text2 | 120
-|4| 30 | text3 | 110
-|5| 20 | text4 | 130 
+| 1 | 10 | text1 |100 |
+| 2 | NULL | text2 | 120
+| 4 | 30 | text3 | 110
+| 5 | 20 | text4 | 130 
 
-The data similar to next table will be considered as bars having grouping by `Moscow` and `London`. The `Moscow` group will be have two bars `B` and `D` with values `10` and `100` drawing in different colors. And `Londow` will be have one bar `D` with value `120`
+The data similar to next table will be considered as bars having grouping by `Moscow` and `London`. The `Moscow` group will be has two bars `B` and `D` with values `10` and `100` drawing in different colors. And `London` will be has `B` with `N/A` and `D` with `120`.
 
 | A | B | C | D |
 |---|----|---|---|
-|Moscow| 10 | text1 |100 |
-|London| NULL | text2 | 120
+| Moscow | 10 | text1 | 100 |
+| London | NULL | text2 | 120
 
 Keep in mind
 * The order of first column doesn't have matter for line plots
