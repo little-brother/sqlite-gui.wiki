@@ -6,7 +6,7 @@ If the distributive doesn't have a `odbc`-extension then `Import via ODBC`-tool 
 # Charts (coming soon)
 The query result can be viewed as a chart. There are two type of chart: `line plot` and `bars`. The type is selected automatically based on first column (numbers or text).
 
-The data similar to below will be considered as two line `B` and `D` with dots (1, 10), (4, 30), (5, 20) and (1, 100), (2, 120), (4, 110), (5, 130) respectively.
+The data similar to below will be considered as a `line plot` with two line `B` and `D` (1, 10), (4, 30), (5, 20) and (1, 100), (2, 120), (4, 110), (5, 130) respectively.
 
 | A | B | C | D |
 |---|----|---|---|
