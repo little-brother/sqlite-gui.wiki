@@ -3,6 +3,31 @@ There are two version of app distributing as `sqlite-gui.a.b.c.zip` and `sqlite-
 The `-wf` contains an additional tool [Workflow Manager](https://github.com/little-brother/sqlite-wf) and [three extensions](https://github.com/little-brother/sqlite-wf/wiki#extensions) `exec.dll`, `odbc.dll` and `transform.dll`.<br>
 If the distributive doesn't have a `odbc`-extension then `Import via ODBC`-tool is unavailable in GUI.
 
+# Charts (coming soon)
+The query result can be viewed as a chart. There are two type of chart: `line plot` and `bars`. The type is selected automatically based on first column (numbers or text).
+
+The data similar to below will be considered as two line `B` and `D` with dots (1, 10), (4, 30), (5, 20) and (1, 100), (2, 120), (4, 110), (5, 130) respectively.
+
+| A | B | C | D |
+|---|----|---|---|
+|1| 10 | text1 |100 |
+|2| NULL | text2 | 120
+|4| 30 | text3 | 110
+|5| 20 | text4 | 130 
+
+The data similar to next table will be considered as bars having grouping by `Moscow` and `London`. The `Moscow` group will be have two bars `B` and `D` with values `10` and `100` drawing in different colors. And `Londow` will be have one bar `D` with value `120`
+
+| A | B | C | D |
+|---|----|---|---|
+|Moscow| 10 | text1 |100 |
+|London| NULL | text2 | 120
+
+Keep in mind
+* The order of first column doesn't have matter for line plots
+* The text values columns are ignored
+* If the first column has dates e.g. `15-01-2019`, `16-01-2019`, ..., `bars` type will be selected. <br>
+  To draw data as `line plot` query the first column as reverse order numbers e.g. `20190115`, `20190116`, ...
+
 # prefs.sqlite 
 Table | Description
 ------------ | -------------
