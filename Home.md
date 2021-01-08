@@ -3,7 +3,7 @@ There are two version of app distributing as `sqlite-gui.a.b.c.zip` and `sqlite-
 The `-wf` contains an additional tool [Workflow Manager](https://github.com/little-brother/sqlite-wf) and [three extensions](https://github.com/little-brother/sqlite-wf/wiki#extensions) `exec.dll`, `odbc.dll` and `transform.dll`.<br>
 If the distributive doesn't have a `odbc`-extension then `Import via ODBC`-tool is unavailable in GUI.
 
-# Charts (coming soon)
+# Charts
 The query result can be viewed as a chart. There are two type of chart: `line plot` and `bars`. The type is selected automatically based on first column (numbers or text).
 
 The data similar to below will be considered as a `line plot` with two line `B` and `D` (1, 10), (4, 30), (5, 20) and (1, 100), (2, 120), (4, 110), (5, 130) respectively.
