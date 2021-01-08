@@ -22,6 +22,27 @@ The data similar to next table will be considered as bars having grouping by `Mo
 | Moscow | 10 | text1 | 20 |
 | London | NULL | text2 | 12
 
+<details>
+  <summary>Try examples for yourself</summary>
+  
+  ```sql
+  -- Line plot
+  select 1 A, 10 B, 'text1' C, 100 D
+  union
+  select 2, null, 'text2', 120
+  union
+  select 4, 30, 'text3', 110
+  union
+  select 5, 20, 'text4', 130;
+
+  -- Bars
+  select 'Moscow' A, 10 B, 'text1' C, 20 D 
+  union
+  select 'London', null, 'text2', 12;
+  ```
+  
+</details>
+
 Keep in mind
 * The order of first column doesn't have matter for line plots
 * The text values columns are ignored
