@@ -28,16 +28,16 @@ The data similar to next table will be considered as bars having grouping by `Mo
   ```sql
   -- Line plot
   select 1 A, 10 B, 'text1' C, 100 D
-  union
+  union all
   select 2, null, 'text2', 120
-  union
+  union all
   select 4, 30, 'text3', 110
-  union
+  union all
   select 5, 20, 'text4', 130;
 
   -- Bars
   select 'Moscow' A, 10 B, 'text1' C, 20 D 
-  union
+  union all
   select 'London', null, 'text2', 12;
   ```
   
