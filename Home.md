@@ -41,6 +41,7 @@ The data similar to next table will be considered as bars having grouping by `Mo
   select 'London', null, 'text2', 12;
   ```
   
+![View](https://d2.alternativeto.net/dist/s/sqlite-gui_320156_full.gif?format=gif&width=1600&height=1600&mode=min&upscale=false)
 </details>
 
 Keep in mind
