@@ -49,6 +49,7 @@ Keep in mind
 * The text values columns are ignored
 * If the first column has dates e.g. `15-01-2019`, `16-01-2019`, ..., `bars` type will be selected. <br>
   To draw data as `line plot` query the first column as reverse order numbers e.g. `20190115`, `20190116`, ...
+* Charts is builded based on grid data. 
 
 # prefs.sqlite 
 Table | Description
