@@ -15,12 +15,12 @@ The data similar to below will be considered as a `line plot` with two line `B` 
 | 4 | 30 | text3 | 110
 | 5 | 20 | text4 | 130 
 
-The data similar to next table will be considered as bars having grouping by `Moscow` and `London`. The `Moscow` group will be has two bars `B` and `D` with values `10` and `100` drawing in different colors. And `London` will be has `B` with `N/A` and `D` with `120`.
+The data similar to next table will be considered as bars having grouping by `Moscow` and `London`. The `Moscow` group will be has two bars `B` and `D` with values `10` and `20` drawing in different colors. And `London` will be has `B` with `N/A` and `D` with `12`.
 
 | A | B | C | D |
 |---|----|---|---|
-| Moscow | 10 | text1 | 100 |
-| London | NULL | text2 | 120
+| Moscow | 10 | text1 | 20 |
+| London | NULL | text2 | 12
 
 Keep in mind
 * The order of first column doesn't have matter for line plots
