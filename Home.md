@@ -81,6 +81,7 @@ query | Query that will be executed by `Alt + Click`. The first column of query 
 Some of rows was builded automatically by foreign keys references.<br>
 Check [video](https://youtu.be/XL1_lFhzLKo) to see it in action.
 
+
 # Data generator
 You can define your own type for dropdown box to the right of column name e.g. `animal` with values `cat`, `dog`, `hare` and `fox`. Open `generators`-table in `prefs.sqlite` or input `preferences.generators` and click by it in an editor. You need to add four rows with `type` equals to `animal` and `value` one of `cat`, `dog`, `hare` and `fox`. That's all. 
 
