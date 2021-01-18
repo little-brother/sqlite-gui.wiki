@@ -63,6 +63,7 @@ refs | Quick references. Some of rows are builded automatically by foreign keys.
 disabled | All disabled index and triggers are stored here
 cli | Succeeded queries in a terminal
 diagrams | Table's positions on diagrams
+query_params | The values used for parametrized queries early
 
 `prefs.sqlite` is always an attached database `preferences`. Number values of `prefs`-table are stored in memory and overrided on exit. So their editing does not affect.
 
