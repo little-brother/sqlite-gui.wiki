@@ -81,6 +81,14 @@ query | Query that will be executed by `Alt + Click`. The first column of query 
 Some of rows was builded automatically by foreign keys references.<br>
 Check [video](https://youtu.be/XL1_lFhzLKo) to see it in action.
 
+# Query parameters (coming soon)
+In an query literals may be replaced by a parameter that matches one of following templates: `?`, `?N` (e.g. `?1`, `?2`), `:a`, `@b` and `$c`.
+```
+select * from t where id > @id;
+select * from t where name like '%' || ?txt || '%';
+```
+The binding dialog will be appeared on the query execution.
+ 
 # Data generator
 You can define your own type for dropdown box to the right of column name e.g. `animal` with values `cat`, `dog`, `hare` and `fox`. Open `generators`-table in `prefs.sqlite` or input `preferences.generators` and click by it in an editor. You need to add four rows with `type` equals to `animal` and `value` one of `cat`, `dog`, `hare` and `fox`. That's all. 
 
