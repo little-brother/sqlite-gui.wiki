@@ -122,5 +122,7 @@ Below example for [standard](https://www.sqlite.org/src/dir?ci=tip&name=ext/misc
 This problem occurs for default Code::Block 17 gcc compiler (5.1.0). To build dlls without warnings the compiler needs to be updated to [latest version](https://osdn.net/projects/mingw/releases/) (9.2.0).<br> 
 Also some extensions, e.g. `series.c` and `regexp.c`, should be builded as `series2.dll` and `regexp2.dll` and then renamed to `series.dll` and `regexp.dll`. Very strange, but true. 
 
+Build without `-s`-flag suppresses warnings but an output file is bigger about 3-4 times. 
+
 # Are you need more topics?
 Get into contact with me by email lb-im@ya.ru
