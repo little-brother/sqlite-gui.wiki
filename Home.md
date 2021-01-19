@@ -97,7 +97,7 @@ You can define your own type for dropdown box to the right of column name e.g. `
   * sqlite3.dll + sqlite3.def
     ```
     cd include
-    gcc -shared -Wl,--output-def=sqlite3.def sqlite3.c -o sqlite3.dll -DSQLITE_ENABLE_DBSTAT_VTAB -DSQLITE_ENABLE_COLUMN_METADATA -s -Os
+    gcc -shared -Wl,--output-def=sqlite3.def sqlite3.c -o sqlite3.dll -DSQLITE_ENABLE_DBSTAT_VTAB -DSQLITE_ENABLE_COLUMN_METADATA -s -Os -static
     ```
 
  * libsqlite3.a
@@ -109,9 +109,10 @@ You can define your own type for dropdown box to the right of column name e.g. `
  * Extensions e.g. `json1`
     ```
     cd extensions
-    gcc -I ../include -g -shared json1.c -o json1.dll -s
+    gcc -I ../include -shared json1.c -o json1.dll -s
     ``` 
- * Use [Code::Blocks 17](https://sourceforge.net/projects/codeblocks/files/Binaries/17.12/Windows/) to build the app. 
+ * Use [Code::Blocks 17](https://sourceforge.net/projects/codeblocks/files/Binaries/17.12/Windows/) to build the app.<br>
+   To support Windows 10 `-static-libstdc++` and `-static-libgcc` linker flags are required.
 
 # Virus warnings
 Some antiviruses don't like a small dlls. This is a known [issue](https://github.com/little-brother/sqlite-gui/issues/3). <br>
