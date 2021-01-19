@@ -94,7 +94,7 @@ The binding dialog will be appeared on the query execution.
 You can define your own type for dropdown box to the right of column name e.g. `animal` with values `cat`, `dog`, `hare` and `fox`. Open `generators`-table in `prefs.sqlite` or input `preferences.generators` and click by it in an editor. You need to add four rows with `type` equals to `animal` and `value` one of `cat`, `dog`, `hare` and `fox`. That's all. 
 
 # Extensions
-The simplest way to extend SQLite is a using extensions. 
+The simplest way to extend SQLite is a using extensions. The application is distributed with a pack of extensions.
 
 ### Math extension
 Standart extension (renamed [extension-functions.c](https://www.sqlite.org/contrib/download/extension-functions.c?get=25)) provides mathematical and string extension functions for SQL queries.
