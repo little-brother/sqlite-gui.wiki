@@ -41,7 +41,7 @@ The data similar to next table will be considered as bars having groups `Moscow`
   select 'London', null, 'text2', 12;
   ```
   
-![View](https://d2.alternativeto.net/dist/s/sqlite-gui_320156_full.gif?format=gif&width=1600&height=1600&mode=min&upscale=false)
+![View](https://raw.githubusercontent.com/little-brother/sqlite-gui/master/resources/charts.webp)
 </details>
 
 Keep in mind
@@ -82,7 +82,7 @@ query | Query that will be executed by `Alt + Click`. The first column of query 
 Some of rows was builded automatically by foreign keys references.<br>
 Check [video](https://youtu.be/XL1_lFhzLKo) to see it in action.
 
-# Query parameters (coming soon)
+# Query parameters
 In an query literals may be replaced by a parameter that matches one of following templates: `?`, `?N` (e.g. `?1`, `?2`), `:a`, `@b` and `$c`.
 ```
 select * from t where id > @id;
@@ -95,6 +95,57 @@ You can define your own type for dropdown box to the right of column name e.g. `
 
 # Extensions
 The simplest way to extend SQLite is a using extensions. 
+
+### Math extension
+Standart extension (renamed [extension-functions.c](https://www.sqlite.org/contrib/download/extension-functions.c?get=25)) provides mathematical and string extension functions for SQL queries.
+* Math: acos, asin, atan, atn2, atan2, acosh, asinh, atanh, difference, degrees, radians, cos, sin, tan, cot, cosh, sinh, tanh, coth, exp, log, log10, power, sign, sqrt, square, ceil, floor, pi. 
+* String: replicate, charindex, leftstr, rightstr, ltrim, rtrim, trim, replace, reverse, proper, padl, padr, padc, strfilter. 
+* Aggregate: stdev, variance, mode, median, lower_quartile, upper_quartile. 
+
+### Json1 extension
+Standard extension. Check documentation [here](https://www.sqlite.org/json1.html). 
+
+### Regexp extension
+Standard extension. Check examples in its [code](https://www.sqlite.org/src/file?name=ext/misc/regexp.c&ci=tip).
+
+### Series extension
+Standard extension provides a one table function `generate_series`<br>
+`select * from generate_series(0, 100, 5)`
+
+### Uuid extension
+Standard extension [implements](https://www.sqlite.org/src/file?name=ext/misc/uuid.c&ci=tip) `uuid()`, `uuid_str(X)` and `uuid_blob(X)` functions that handling RFC-4122 UUIDs.
+
+### Ora extension
+This a custom extension provides auxilary functions.<br>
+
+* **rownum (startBy)**<br>
+  Returns a row number starting from a passed argument<br>
+  `select *, rownum(0) from mytable`
+
+* **concat (str1, str2, ...)**<br>
+  Concatenates strings. Equals to str1 || str2 || ...<br>
+  `select concat(str1, str2, str3) from mytable`
+
+* **decode (expr, key1, value1, ke2, value2, ..., defValue)**<br>
+  Compares expr to each key one by one. If expr is equal to a key, then returns the corresponding value.<br> 
+  If no match is found, then returns defValue. If defValue is omitted, then returns null.<br>
+  `decode(1 < 2, false, 'NO', true, 'YES', '???') --> YES`
+
+* **crc32 (str)**<br>
+  Calculate crc32 checksum
+
+* **md5 (str)**<br>
+  Calculate md5 checksum
+
+* **strpart (str, delimiter, partno)**<br>
+  Returns substring for a delimiter and a part number<br>
+  `select strpart('ab-cd-ef', '-', 2) --> 'cd'`<br>
+  `select strpart('20.01.2021', '.', 3) --> 2021`
+
+### Icu
+Third party extension adds partial support for national symbols e.g. `select lower('\x042B');` returns `\x044B`.
+
+See also [Worflow Manager extensions](https://github.com/little-brother/sqlite-wf/wiki#extensions).
 
 # How to build
   * sqlite3.dll + sqlite3.def
