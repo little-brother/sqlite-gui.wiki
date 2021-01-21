@@ -169,7 +169,7 @@ See also [Worflow Manager extensions](https://github.com/little-brother/sqlite-w
    To support Windows 10 `-static-libstdc++` and `-static-libgcc` linker flags are required.
 
 # Virus warnings
-Some antiviruses don't like a small dlls. This is a known [issue](https://github.com/little-brother/sqlite-gui/issues/3). <br>
+Some antiviruses [don't like](https://stackoverflow.com/questions/62364507/compiled-c-executable-is-detected-as-a-virus-by-windows-defender) a small dlls. This is a known [issue](https://github.com/little-brother/sqlite-gui/issues/3). <br>
 Below example for [standard](https://www.sqlite.org/src/dir?ci=tip&name=ext/misc) SQLite extensions are builded by `gcc -I ../include -shared x.c -o x.dll -s`
 * [series.dll](https://www.virustotal.com/gui/file/51ad7435b59bde8692b49260a1c29928ee3a4a65bf57818ac8ad0bd5d7fe279e/detection) - 15 warnings
 * [uuid.dll](https://www.virustotal.com/gui/file/0e3dfbc81f8969bec128c8b4bdd3059f7b0442fd827543856d1f21e953b81def/detection) - 37 warnings
