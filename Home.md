@@ -151,7 +151,7 @@ See also [Worflow Manager extensions](https://github.com/little-brother/sqlite-w
   * sqlite3.dll + sqlite3.def
     ```
     cd include
-    gcc -shared -Wl,--output-def=sqlite3.def sqlite3.c -o sqlite3.dll -DSQLITE_ENABLE_DBSTAT_VTAB -DSQLITE_ENABLE_COLUMN_METADATA -s -Os -static
+    gcc -shared -Wl,--output-def=sqlite3.def sqlite3.c -o sqlite3.dll -DSQLITE_ENABLE_DBSTAT_VTAB -DSQLITE_ENABLE_COLUMN_METADATA -DSQLITE_THREADSAFE=2 -s -O3 -static
     ```
 
  * libsqlite3.a
