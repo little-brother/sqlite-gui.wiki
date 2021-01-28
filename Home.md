@@ -147,6 +147,22 @@ Third party extension adds partial support for national symbols e.g. `select low
 
 See also [Worflow Manager extensions](https://github.com/little-brother/sqlite-wf/wiki#extensions).
 
+# Multithreading to execute queries in parallel (coming soon)
+SQLite [supports](https://sqlite.org/threadsafe.html) three different threading modes: single-thread, serialized and multi-thread. The first two imply that an application would use a one (shared) connection to access to a database and all queries are executed sequentially. That is not a problem for simple queries that are usually used. The most popular SQLite tools [DB Browser for SQLite](DB Browser for SQLite) and [SQLite Studio](https://sqlitestudio.pl/) are using one connection. So their interface will be blocking when you try to execute a longer query and do something else at once e.g.
+```
+with t(x) as (select 1 union all select x + 1 from t limit 10000), t2(x) as (select x from t order by random())
+select avg(t.x * t2.x) from t, t2;
+```
+The using multi-thread mode (when each tab uses own connection) allowed to:
+* execute queries in parallel
+* interrupt queries independently
+* run multiply transactions
+* made UI more responsive
+
+But it also has some disadvantages: 
+* `attach`, `detach` and `pragma` commands will only affect the tab that called them.
+* some queries can raise `Database is lock` errors.
+
 # How to build
   * sqlite3.dll + sqlite3.def
     ```
