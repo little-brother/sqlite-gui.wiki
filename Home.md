@@ -156,12 +156,11 @@ select avg(t.x * t2.x) from t, t2;
 The using multi-thread mode (when each tab uses own connection) allowed to:
 * execute queries in parallel
 * interrupt queries independently
-* run multiply transactions
 * made UI more responsive
 
-But it also has some disadvantages: 
-* `attach`, `detach` and `pragma` commands will only affect the tab that called them.
-* some queries can raise `Database is lock` errors.
+But there is also an issue: `attach`, `detach` and `pragma` commands will only affect the tab that called them.
+
+The another one option to more parallel opportunities is a using [Write-Ahead Logging (WAL)](https://sqlite.org/wal.html). WAL provides more concurrency as readers do not block writers and a writer does not block reader (reading and writing can proceed concurrently). 
 
 # How to build
   * sqlite3.dll + sqlite3.def
