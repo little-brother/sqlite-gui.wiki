@@ -184,7 +184,7 @@ select avg(t.x * t2.x) from t, t2;
 The using multi-thread mode (when each tab uses own connection) allowed to:
 * execute queries in parallel
 * interrupt queries independently
-* made UI more responsive
+* make UI more responsive
 
 But there is also an issue: `attach`, `detach` and `pragma` commands will only affect the tab that called them.
 
@@ -206,7 +206,7 @@ The another one option to more parallel opportunities is a using [Write-Ahead Lo
  * Extensions e.g. `json1`
     ```
     cd extensions
-    gcc -I ../include -shared json1.c -o json1.dll -s
+    gcc -I ../include -shared json1.c -o json1.dll -s -static-libgcc
     ``` 
  * Use [Code::Blocks 17](https://sourceforge.net/projects/codeblocks/files/Binaries/17.12/Windows/) to build the app.<br>
    To support Windows 10 `-static-libstdc++` and `-static-libgcc` linker flags are required.
