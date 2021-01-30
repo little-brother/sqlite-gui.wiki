@@ -95,28 +95,42 @@ You can define your own type for dropdown box to the right of column name e.g. `
 
 # Extensions
 The simplest way to extend SQLite is a using extensions. The application is distributed with a pack of extensions.
+<details>
+  <summary>Math (standard)</summary>
 
-### Math extension
-Standart extension (renamed [extension-functions.c](https://www.sqlite.org/contrib/download/extension-functions.c?get=25)) provides mathematical and string extension functions for SQL queries.
+  The extension (renamed [extension-functions.c](https://www.sqlite.org/contrib/download/extension-functions.c?get=25)) provides mathematical and string extension functions for SQL queries.
 * Math: acos, asin, atan, atn2, atan2, acosh, asinh, atanh, difference, degrees, radians, cos, sin, tan, cot, cosh, sinh, tanh, coth, exp, log, log10, power, sign, sqrt, square, ceil, floor, pi. 
 * String: replicate, charindex, leftstr, rightstr, ltrim, rtrim, trim, replace, reverse, proper, padl, padr, padc, strfilter. 
 * Aggregate: stdev, variance, mode, median, lower_quartile, upper_quartile. 
+</details>
 
-### Json1 extension
-Standard extension. Check documentation [here](https://www.sqlite.org/json1.html). 
+<details>
+  <summary>Json1 (standard)</summary>
 
-### Regexp extension
-Standard extension. Check examples in its [code](https://www.sqlite.org/src/file?name=ext/misc/regexp.c&ci=tip).
+  Check documentation [here](https://www.sqlite.org/json1.html). 
+</details>
 
-### Series extension
-Standard extension provides a one table function `generate_series`<br>
+<details>
+  <summary>Regexp (standard)</summary>
+
+  Check examples in [the code](https://www.sqlite.org/src/file?name=ext/misc/regexp.c&ci=tip).
+</details>
+
+<details>
+  <summary>Series (standard)</summary>
+
+  Provides a one table function `generate_series`<br>
 `select * from generate_series(0, 100, 5)`
+</details>
 
-### Uuid extension
-Standard extension [implements](https://www.sqlite.org/src/file?name=ext/misc/uuid.c&ci=tip) `uuid()`, `uuid_str(X)` and `uuid_blob(X)` functions that handling RFC-4122 UUIDs.
+<details>
+  <summary>Uuid (standard)</summary>
 
-### Ora extension
-This a custom extension provides auxilary functions.<br>
+  [Implements](https://www.sqlite.org/src/file?name=ext/misc/uuid.c&ci=tip) `uuid()`, `uuid_str(X)` and `uuid_blob(X)` functions that handling RFC-4122 UUIDs.
+</details>
+
+<details>
+  <summary>Ora (custom)</summary>
 
 * **rownum (startBy)**<br>
   Returns a row number starting from a passed argument<br>
@@ -137,17 +151,31 @@ This a custom extension provides auxilary functions.<br>
 * **md5 (str)**<br>
   Calculate md5 checksum
 
+* **base64_encode (str)**<br>
+  Encodes the given string with base64.<br>
+  `select base64_encode('foobar') --> Zm9vYmFy`
+
+* **base64_decode (str)**<br>
+  Decodes a base64 encoded string.<br>
+  `select base64_encode('Zm9vYmFy') --> foobar`
+
 * **strpart (str, delimiter, partno)**<br>
   Returns substring for a delimiter and a part number<br>
   `select strpart('ab-cd-ef', '-', 2) --> 'cd'`<br>
-  `select strpart('20.01.2021', '.', 3) --> 2021`
+  `select strpart('20.01.2021', '.', 3) --> 2021`<br>
+  `select strpart('20-01.2021', '-.', -1) --> 2021`
+</details>
 
-### Icu
-Third party extension adds partial support for national symbols e.g. `select lower('\x042B');` returns `\x044B`.
+<details>
+  <summary>Icu (third party)</summary>
+
+  Adds partial support for national symbols.<br>
+  `select lower('Ы');` returns `ы`.
+</details>
 
 See also [Worflow Manager extensions](https://github.com/little-brother/sqlite-wf/wiki#extensions).
 
-# Multithreading to execute queries in parallel (coming soon)
+# Multithreading to execute queries in parallel
 SQLite [supports](https://sqlite.org/threadsafe.html) three different threading modes: single-thread, serialized and multi-thread. The first two imply that an application uses a one (shared) connection to access to a database and all queries are executed sequentially. That is not a problem for simple queries that are usually used. The most popular SQLite tools are using one connection. So their interface will be blocking when you try to execute a longer query and do something else at once e.g.
 ```
 with t(x) as (select 1 union all select x + 1 from t limit 10000), t2(x) as (select x from t order by random())
