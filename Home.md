@@ -220,5 +220,8 @@ Below example for [standard](https://www.sqlite.org/src/dir?ci=tip&name=ext/misc
 This problem occurs for default Code::Block 17 gcc compiler (5.1.0). To build dlls without warnings the compiler needs to be updated to [latest version](https://osdn.net/projects/mingw/releases/) (9.2.0). But sometimes that's not enough.<br>
 It is worth noting: dll with a new unique name makes VirusTotal less suspicious. The next check will use a file hash.
 
+# OS support
+The app can be run on Windows XP (32 or 64 bit) and highter. If you need Windows 2000 support, let me know (it's possible with minor changes).
+
 # Are you need more topics?
 Get into contact with me by email lb-im@ya.ru
