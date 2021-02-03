@@ -186,7 +186,9 @@ The using multi-thread mode (when each tab uses own connection) allowed to:
 * interrupt queries independently
 * make UI more responsive
 
-But there is also an issue: `attach`, `detach` and `pragma` commands will only affect the tab that called them.
+But there is also issues: 
+* `attach`, `detach` and `pragma` commands will only affect the tab that called them.
+* each connection has own `temp`-schema
 
 The another one option to more parallel opportunities is a using [Write-Ahead Logging (WAL)](https://sqlite.org/wal.html). WAL provides more concurrency as readers do not block writers and a writer does not block reader (reading and writing can proceed concurrently). 
 
