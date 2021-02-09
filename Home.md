@@ -114,8 +114,10 @@ The simplest way to extend SQLite is a using extensions. The application is dist
 <details>
   <summary>Series (standard)</summary>
 
-  Provides a one table function `generate_series`<br>
-`select * from generate_series(0, 100, 5)`
+  Provides a one table function `generate_series`
+  ```
+  select * from generate_series(0, 100, 5)
+  ```
 </details>
 
 <details>
@@ -128,17 +130,23 @@ The simplest way to extend SQLite is a using extensions. The application is dist
   <summary>Ora (custom)</summary>
 
 * **rownum (startBy)**<br>
-  Returns a row number starting from a passed argument<br>
-  `select *, rownum(0) from mytable`
+  Returns a row number starting from a passed argument
+  ```
+  select *, rownum(0) from mytable
+  ```
 
 * **concat (str1, str2, ...)**<br>
-  Concatenates strings. Equals to str1 || str2 || ...<br>
-  `select concat(str1, str2, str3) from mytable`
+  Concatenates strings. Equals to str1 || str2 || ...
+  ```
+  select concat(str1, str2, str3) from mytable
+  ```
 
 * **decode (expr, key1, value1, ke2, value2, ..., defValue)**<br>
   Compares expr to each key one by one. If expr is equal to a key, then returns the corresponding value.<br> 
-  If no match is found, then returns defValue. If defValue is omitted, then returns null.<br>
-  `decode(1 < 2, false, 'NO', true, 'YES', '???') --> YES`
+  If no match is found, then returns defValue. If defValue is omitted, then returns null.
+  ```
+  decode(1 < 2, false, 'NO', true, 'YES', '???') --> YES
+  ```
 
 * **crc32 (str)**<br>
   Calculate crc32 checksum
@@ -147,30 +155,38 @@ The simplest way to extend SQLite is a using extensions. The application is dist
   Calculate md5 checksum
 
 * **base64_encode (str)**<br>
-  Encodes the given string with base64.<br>
-  `select base64_encode('foobar') --> Zm9vYmFy`
+  Encodes the given string with base64.
+  ```
+  select base64_encode('foobar') --> Zm9vYmFy
+  ```
 
 * **base64_decode (str)**<br>
-  Decodes a base64 encoded string.<br>
-  `select base64_encode('Zm9vYmFy') --> foobar`
+  Decodes a base64 encoded string.
+  ```
+  select base64_encode('Zm9vYmFy') --> foobar
+  ```
 
 * **strpart (str, delimiter, partno)**<br>
-  Returns substring for a delimiter and a part number<br>
-  `select strpart('ab-cd-ef', '-', 2) --> 'cd'`<br>
-  `select strpart('20.01.2021', '.', 3) --> 2021`<br>
-  `select strpart('20-01.2021', '-.', -1) --> 2021`
+  Returns substring for a delimiter and a part number
+  ```
+  select strpart('ab-cd-ef', '-', 2); --> 'cd'
+  select strpart('20.01.2021', '.', 3); --> 2021
+  select strpart('20-01.2021', '-.', -1); --> 2021
+  ```
 </details>
 
 <details>
   <summary>Exec (custom)</summary>
-This extension is used to run any external app and grab its output e.g. get remote data by `curl`<br>
+This extension is used to run any external app and grab its output e.g. get remote data by <code>curl</code>.<br>
  
 * **exec(cmd, codepage = 'UTF16')**<br>
 Executes shell command and returns console output as result.<br>
 `Codepage` defines code page of command output and is a one of: `ANSI`, `CP437`, `UTF7`, `UTF8`, `UTF16`.
-If cmd starts from `powershell` and `codepage` is empty then `CP437` is used.<br>
-`select exec('powershell -nologo "Get-Content C:/data.txt"')`<br>
-`select * from exec('powershell Get-Content C:/data.txt -Encoding UTF8', 'CP437')`<br> 
+If cmd starts from `powershell` and `codepage` is empty then `CP437` is used.
+  ```
+  select exec('powershell -nologo "Get-Content C:/data.txt"');
+  select * from exec('powershell Get-Content C:/data.txt -Encoding UTF8', 'CP437');
+  ```
 </details>
 
 <details>
@@ -179,20 +195,28 @@ This extension uses to work with an external data.<br>
 
 * **odbc_read(connectionString, query, target)**<br>
   Read data via ODBC from external source and write it to SQLite table. If the target table doesn't exist, it'll be created.<br>
-  Use `TABLES` as the query to obtain a table list.<br>
-  `select odbc_read('Driver={Microsoft Text Driver (*.txt; *.csv)};Dbq=D:/csv/', 'select * from animals.csv', 'animals')`
+  Use `TABLES` as the query to obtain a table list.
+  ```
+  select odbc_read('Driver={Microsoft Text Driver (*.txt; *.csv)};Dbq=D:/csv/', 'select * from animals.csv', 'animals')
+  ```
 
 * **odbc_write(query, connectionString, target)**<br>
-  Upload an query resultset from SQLite to external database. The target table must exists.<br>
-  `select odbc_write('select * from animals where family = "Felidae"', 'DSN=Zoo.mdb', 'cats')`
+  Upload an query resultset from SQLite to external database. The target table must exists.
+  ```
+  select odbc_write('select * from animals where family = "Felidae"', 'DSN=Zoo.mdb', 'cats')
+  ```
 
 * **odbc_query(connectionString, query)**<br>
   Execute an query on external database e.g. to create or purge a target table.<br>
-  `select odbc_query('DSN=Zoo', 'create table cats (id integer, name varchar2(50))')`
+  ```
+  select odbc_query('DSN=Zoo', 'create table cats (id integer, name varchar2(50))')
+  ```
 
 * **odbc_dsn()**<br>
-  Returns local DSN list as json array: `{"result": ["MyData", "Csv", ...], ...}`<br>
-  `select odbc_dsn()`
+  Returns local DSN list as json array: `{"result": ["MyData", "Csv", ...], ...}`
+  ```
+  select odbc_dsn()
+  ```
 
 Remarks
 * A result of a function is a json: `{"result": "ok", ...}` on done and `{"error": "<msg>"}` on error.
@@ -205,32 +229,42 @@ Remarks
 Provides data transformation operations.<br>
 
 * **pivot (query, target)**<br>
-Calculate a pivot table and put the result into a target table. If the target table exists then it will be recreated.<br>
-First column is identical to first result column, values of second column used as result columns, values of third columns used as result values.
-`select pivot('select manager, product, qty from orders', 'mytable')`<br>
-`select pivot('select manager, strftime('01-%m-%Y', saledate) date, qty from orders', 'mytable')`
+  Calculate a pivot table and put the result into a target table. If the target table exists then it will be recreated.<br>
+  First column is identical to first result column, values of second column used as result columns, values of third columns used as result values.
+  ```
+  select pivot('select manager, product, qty from orders', 'mytable');
+  select pivot('select manager, strftime('01-%m-%Y', saledate) date, qty from orders', 'mytable');
+  ```
 
 * **unpivot (query, target)**<br>
 Calculate a unpivot table and put the result into a target table. If the target table exists then it will be recreated.<br>
-First column is identical to first result column, all next columns transform to values of `c1`-column, values of these columns put to `c2`-column.<br>
-`select unpivot('select manager, milk, eggs, bread from pivot_orders', 'mytable') --> manager, c1, c2`
+First column is identical to first result column, all next columns transform to values of `c1`-column, values of these columns put to `c2`-column.
+  ```
+  select unpivot('select manager, milk, eggs, bread from pivot_orders', 'mytable') --> manager, c1, c2`
+  ```
 
 * **jsontable(json, target)**<br>
-Transform json array to table. If the target table exists then it will be recreated.<br>
-`select jsontable('["a", "b"]', 'mytable') --> create "mytable" with "c1" columns and two rows "a" and "b"`<br>
-`select jsontable('[{"a": 10, "b": 20}, {"a": 100, "b": 200}]', 'mytable') --> create and fill "mytable" with "a" and "b" columns`<br>
-`select jsontable('[["10", "20"], ["100", "200"]]', 'mytable') --> create and fill "mytable" with "c1" and "c2" columns`
+  Transform json array to table. If the target table exists then it will be recreated.
+  ```
+  select jsontable('["a", "b"]', 'mytable'); --> create "mytable" with "c1" columns and two rows "a" and "b"
+  select jsontable('[{"a": 10, "b": 20}, {"a": 100, "b": 200}]', 'mytable'); --> create and fill "mytable" with "a" and "b" columns
+  select jsontable('[["10", "20"], ["100", "200"]]', 'mytable'); --> create and fill "mytable" with "c1" and "c2" columns
+  ```
 
 * **txttable(text, target)**<br>
-Split text by lines and put result to target table. If the target table exists then it will be recreated.<br>
-`select txttable('line1'|| x'0d' || x'0a' || 'line2'|| x'0a' || 'line3', 'mytable') --> create "mytable" with "c1" column and 3 rows: "line1", "line2" and "line3"`
+  Split text by lines and put result to target table. If the target table exists then it will be recreated.
+  ```
+  select txttable('line1'|| x'0d' || x'0a' || 'line2'|| x'0a' || 'line3', 'mytable'); --> create "mytable" with "c1" column and 3 rows: "line1", "line2" and "line3"
+  ```
 </details>
 
 <details>
   <summary>Icu (third party)</summary>
 
-  Adds partial support for national symbols.<br>
-  `select lower('Ы');` returns `ы`.
+  Adds partial support for national symbols.
+  ```
+  select lower('Ы'); --> `ы`
+  ```
 </details>
 
 # Multithreading to execute queries in parallel
