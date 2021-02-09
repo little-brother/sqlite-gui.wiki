@@ -1,8 +1,3 @@
-# Distributive versions
-There are two version of app distributing as `sqlite-gui.a.b.c.zip` and `sqlite-gui.a.b.c-wf.zip`.<br>
-The `-wf` contains an additional tool [Workflow Manager](https://github.com/little-brother/sqlite-wf) and [three extensions](https://github.com/little-brother/sqlite-wf/wiki#extensions) `exec.dll`, `odbc.dll` and `transform.dll`.<br>
-If the distributive doesn't have a `odbc`-extension then `Import via ODBC`-tool is unavailable in GUI.
-
 # Charts
 The query result can be viewed as a chart. There are two type of chart: `line plot` and `bars`. The type is selected automatically based on first column (numbers or text).
 
@@ -65,7 +60,7 @@ cli | Succeeded queries in a terminal
 diagrams | Table's positions on diagrams
 query_params | The values used for parametrized queries early
 
-`prefs.sqlite` is always an attached database `preferences`. Number values of `prefs`-table are stored in memory and overrided on exit. So their editing does not affect.
+`prefs.sqlite` is always an attached database `preferences` to main auxilary connection. Number values of `prefs`-table are stored in memory and overrided on exit. So their editing does not affect. You cann't edit `prefs.sqlite` directly. But you can edit the copy.
 
 # Quick references
 If you have `id` in `table B` that referenced to a row in an another `table A` then you can view this row by `Alt + Click` with a simple preparation.
@@ -167,13 +162,76 @@ The simplest way to extend SQLite is a using extensions. The application is dist
 </details>
 
 <details>
+  <summary>Exec (custom)</summary>
+This extension is used to run any external app and grab its output e.g. get remote data by `curl`<br>
+ 
+* **exec(cmd, codepage = 'UTF16')**<br>
+Executes shell command and returns console output as result.<br>
+`Codepage` defines code page of command output and is a one of: `ANSI`, `CP437`, `UTF7`, `UTF8`, `UTF16`.
+If cmd starts from `powershell` and `codepage` is empty then `CP437` is used.<br>
+`select exec('powershell -nologo "Get-Content C:/data.txt"')`<br>
+`select * from exec('powershell Get-Content C:/data.txt -Encoding UTF8', 'CP437')`<br> 
+</details>
+
+<details>
+  <summary>ODBC (custom)</summary>
+This extension uses to work with an external data.<br>
+
+* **odbc_read(connectionString, query, target)**<br>
+  Read data via ODBC from external source and write it to SQLite table. If the target table doesn't exist, it'll be created.<br>
+  Use `TABLES` as the query to obtain a table list.<br>
+  `select odbc_read('Driver={Microsoft Text Driver (*.txt; *.csv)};Dbq=D:/csv/', 'select * from animals.csv', 'animals')`
+
+* **odbc_write(query, connectionString, target)**<br>
+  Upload an query resultset from SQLite to external database. The target table must exists.<br>
+  `select odbc_write('select * from animals where family = "Felidae"', 'DSN=Zoo.mdb', 'cats')`
+
+* **odbc_query(connectionString, query)**<br>
+  Execute an query on external database e.g. to create or purge a target table.<br>
+  `select odbc_query('DSN=Zoo', 'create table cats (id integer, name varchar2(50))')`
+
+* **odbc_dsn()**<br>
+  Returns local DSN list as json array: `{"result": ["MyData", "Csv", ...], ...}`<br>
+  `select odbc_dsn()`
+
+Remarks
+* A result of a function is a json: `{"result": "ok", ...}` on done and `{"error": "<msg>"}` on error.
+* Use 32bit ODBC manager `C:\Windows\SysWOW64\odbcad32.exe` to define a local DSN.
+* You should install appropriate ODBC driver to gain access to [MySQL](https://dev.mysql.com/downloads/connector/odbc/), [PosgreSQL](https://odbc.postgresql.org/), [Mongo](https://github.com/mongodb/mongo-odbc-driver/releases), etc.
+</details>
+
+<details>
+  <summary>Transform (custom)</summary>
+Provides data transformation operations.<br>
+
+* **pivot (query, target)**<br>
+Calculate a pivot table and put the result into a target table. If the target table exists then it will be recreated.<br>
+First column is identical to first result column, values of second column used as result columns, values of third columns used as result values.
+`select pivot('select manager, product, qty from orders', 'mytable')`<br>
+`select pivot('select manager, strftime('01-%m-%Y', saledate) date, qty from orders', 'mytable')`
+
+* **unpivot (query, target)**<br>
+Calculate a unpivot table and put the result into a target table. If the target table exists then it will be recreated.<br>
+First column is identical to first result column, all next columns transform to values of `c1`-column, values of these columns put to `c2`-column.<br>
+`select unpivot('select manager, milk, eggs, bread from pivot_orders', 'mytable') --> manager, c1, c2`
+
+* **jsontable(json, target)**<br>
+Transform json array to table. If the target table exists then it will be recreated.<br>
+`select jsontable('["a", "b"]', 'mytable') --> create "mytable" with "c1" columns and two rows "a" and "b"`<br>
+`select jsontable('[{"a": 10, "b": 20}, {"a": 100, "b": 200}]', 'mytable') --> create and fill "mytable" with "a" and "b" columns`<br>
+`select jsontable('[["10", "20"], ["100", "200"]]', 'mytable') --> create and fill "mytable" with "c1" and "c2" columns`
+
+* **txttable(text, target)**<br>
+Split text by lines and put result to target table. If the target table exists then it will be recreated.<br>
+`select txttable('line1'|| x'0d' || x'0a' || 'line2'|| x'0a' || 'line3', 'mytable') --> create "mytable" with "c1" column and 3 rows: "line1", "line2" and "line3"`
+</details>
+
+<details>
   <summary>Icu (third party)</summary>
 
   Adds partial support for national symbols.<br>
   `select lower('Ы');` returns `ы`.
 </details>
-
-See also [Worflow Manager extensions](https://github.com/little-brother/sqlite-wf/wiki#extensions).
 
 # Multithreading to execute queries in parallel
 SQLite [supports](https://sqlite.org/threadsafe.html) three different threading modes: single-thread, serialized and multi-thread. The first two imply that an application uses a one (shared) connection to access to a database and all queries are executed sequentially. That is not a problem for simple queries that are usually used. The most popular SQLite tools are using one connection. So their interface will be blocking when you try to execute a longer query and do something else at once e.g.
@@ -186,9 +244,9 @@ The using multi-thread mode (when each tab uses own connection) allowed to:
 * interrupt queries independently
 * make UI more responsive
 
-But there is also issues: 
+The app uses a one auxilary connection to fetch meta data and to work in tools and a separate connection for each editor tab (include the teminal tab). There are issues related with it: 
 * `attach`, `detach` and `pragma` commands will only affect the tab that called them.
-* each tab (connection) has own `temp`-schema
+* each tab (connection) has own `temp`-schema. So if you want share in-memory data between tabs you should use `shared`-schema instead.
 
 The another one option to more parallel opportunities is a using [Write-Ahead Logging (WAL)](https://sqlite.org/wal.html). WAL provides more concurrency as readers do not block writers and a writer does not block reader (reading and writing can proceed concurrently). 
 
