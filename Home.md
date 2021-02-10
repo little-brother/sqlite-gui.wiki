@@ -46,22 +46,6 @@ Keep in mind
   To draw data as `line plot` query the first column as reverse order numbers e.g. `20190115`, `20190116`, ...
 * Charts is builded based on grid data. 
 
-# prefs.sqlite 
-Table | Description
------------- | -------------
-prefs | User preferences such a window position, font attributes and etc.
-recents | Recently opened databased.
-history | Succeeded queries
-gists | User saved queries
-generators | Values for a data generator
-refs | Quick references. Some of rows are builded automatically by foreign keys.
-disabled | All disabled index and triggers are stored here
-cli | Succeeded queries in a terminal
-diagrams | Table's positions on diagrams
-query_params | The values used for parametrized queries early
-
-`prefs.sqlite` is always an attached database `preferences` to main auxilary connection. Number values of `prefs`-table are stored in memory and overrided on exit. So their editing does not affect. You cann't edit `prefs.sqlite` directly. But you can edit the copy.
-
 # Quick references
 If you have `id` in `table B` that referenced to a row in an another `table A` then you can view this row by `Alt + Click` with a simple preparation.
 
@@ -267,6 +251,16 @@ First column is identical to first result column, all next columns transform to 
   ```
 </details>
 
+# Export/Import data via ODBC
+The app provides easy way to work with external data through ODBC-extension.The extension uses 32-bit drivers and supports only two data types `text` and `numeric` (double). Also each ODBC driver has own oddity/limitation that couldn't be fixed easily. 
+
+### Excel
+* `delete from <table>` returns `succeeded`-status without real deleting data.
+* An table could be referenced as `<tblname>$B23` that means worksheet `<tblname>` and cell `B23`.
+* `SQLExecDirect` that is called in app raises run-time error if the document is opened.
+### CSV
+* `Delete` operation is not supported.
+
 # Multithreading to execute queries in parallel
 SQLite [supports](https://sqlite.org/threadsafe.html) three different threading modes: single-thread, serialized and multi-thread. The first two imply that an application uses a one (shared) connection to access to a database and all queries are executed sequentially. That is not a problem for simple queries that are usually used. The most popular SQLite tools are using one connection. So their interface will be blocking when you try to execute a longer query and do something else at once e.g.
 ```
@@ -283,6 +277,22 @@ The app uses a one auxilary connection to fetch meta data and to work in tools a
 * each tab (connection) has own `temp`-schema. So if you want share in-memory data between tabs you should use `shared`-schema instead.
 
 The another one option to more parallel opportunities is a using [Write-Ahead Logging (WAL)](https://sqlite.org/wal.html). WAL provides more concurrency as readers do not block writers and a writer does not block reader (reading and writing can proceed concurrently). 
+
+# prefs.sqlite 
+Table | Description
+------------ | -------------
+prefs | User preferences such a window position, font attributes and etc.
+recents | Recently opened databased.
+history | Succeeded queries
+gists | User saved queries
+generators | Values for a data generator
+refs | Quick references. Some of rows are builded automatically by foreign keys.
+disabled | All disabled index and triggers are stored here
+cli | Succeeded queries in a terminal
+diagrams | Table's positions on diagrams
+query_params | The values used for parametrized queries early
+
+`prefs.sqlite` is always an attached database `preferences` to main auxilary connection. Number values of `prefs`-table are stored in memory and overrided on exit. So their editing does not affect. You cann't edit `prefs.sqlite` directly. But you can edit the copy.
 
 # How to build
   * sqlite3.dll + sqlite3.def
