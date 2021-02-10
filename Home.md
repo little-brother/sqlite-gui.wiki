@@ -258,8 +258,9 @@ The app provides easy way to work with external data through ODBC-extension.The 
 * `delete from <table>` returns `succeeded`-status without real deleting data.
 * An table could be referenced as `<tblname>$B23` that means worksheet `<tblname>` and cell `B23`.
 * `SQLExecDirect` that is called in app raises run-time error if the document is opened.
+* Don't forget remove "Read-only" flag in connection parameters.
 ### CSV
-* `Delete` operation is not supported.
+* The driver works in read-only mode.
 
 # Multithreading to execute queries in parallel
 SQLite [supports](https://sqlite.org/threadsafe.html) three different threading modes: single-thread, serialized and multi-thread. The first two imply that an application uses a one (shared) connection to access to a database and all queries are executed sequentially. That is not a problem for simple queries that are usually used. The most popular SQLite tools are using one connection. So their interface will be blocking when you try to execute a longer query and do something else at once e.g.
