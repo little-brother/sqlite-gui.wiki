@@ -157,6 +157,12 @@ The simplest way to extend SQLite is a using extensions. The application is dist
   select strpart('20.01.2021', '.', 3); --> 2021
   select strpart('20-01.2021', '-.', -1); --> 2021
   ```
+* **tosize (nBytes)**<br>
+  Returns a human readable size
+  ```
+  select tosize(1024) --> 1.00KB
+  select tosize(2 * 1024 * 1024) --> 2.00MB
+  ```
 </details>
 
 <details>
@@ -294,6 +300,17 @@ diagrams | Table's positions on diagrams
 query_params | The values used for parametrized queries early
 
 `prefs.sqlite` is always an attached database `preferences` to main auxilary connection. Number values of `prefs`-table are stored in memory and overrided on exit. So their editing does not affect. You cann't edit `prefs.sqlite` directly. But you can edit the copy.
+
+# Command line arguments 
+  * Open the specified database at startup
+    ```  
+    sqlite-gui D:/databases/bookstore.sqlite 
+    ```
+  * Open only the specified table/view for editing at startup
+    ```  
+    sqlite-gui D:/databases/bookstore.sqlite books
+    ```
+  Use quotes if a database path or a table name contains a space or another special symbols. 
 
 # How to build
   * sqlite3.dll + sqlite3.def
