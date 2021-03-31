@@ -53,10 +53,10 @@ Open `refs`-table in `prefs.sqlite` or input `preferences.refs` and click by it 
 Column | Description
 ------------ | -------------
 dbname | Database filename e.g. test.sqlite
-schema | Schema with `table B`. Usually it is `main`.
+schema | Schema of `table B`. Usually it is `main`.
 tblname| `Table B` name
 colname| `Table B` colname
-query | Query that will be executed by `Alt + Click`. The first column of query is a caption, and anothers are columns from `table A`.<br>Example: `select upper('customers'), * from "main"."customers" t where t."id" = ?1`
+query | Query that will be executed by `Alt + Click`. The first column of query is a caption/title, and anothers are columns from `table A`.<br>Example: `select upper('customers'), * from "main"."customers" t where t."id" = ?1`
 
 Some of rows was builded automatically by foreign keys references.<br>
 Check [video](https://youtu.be/XL1_lFhzLKo) to see it in action.
