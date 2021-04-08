@@ -333,10 +333,11 @@ Number values of `prefs`-table are stored in memory and overrided on exit. So th
     dlltool -d sqlite3.def -l libsqlite3.a -D sqlite3.dll
     copy libsqlite3.a lib/libsqlite3.a
     ```
- * Extensions e.g. `json1`
+ * Extensions e.g. `json1` (pure-C) or `xml` (C++)
     ```
     cd extensions
     gcc -I ../include -shared json1.c -o json1.dll -s -static-libgcc
+    g++ -I ../include -shared xml.cpp ../include/pugixml.cpp -o xml.dll -s -static
     ``` 
  * Use [Code::Blocks 17](https://sourceforge.net/projects/codeblocks/files/Binaries/17.12/Windows/) to build the app.<br>
    To support Windows 10 `-static-libstdc++` and `-static-libgcc` linker flags are required.
