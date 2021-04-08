@@ -157,6 +157,14 @@ The simplest way to extend SQLite is a using extensions. The application is dist
   select strpart('20.01.2021', '.', 3); --> 2021
   select strpart('20-01.2021', '-.', -1); --> 2021
   ```
+* **conv (num, from_base, to_base)**<br>
+  Converts a number from one numeric base number system to another numeric base number system. 
+  After the conversion, the function returns a string representation of the number.
+  The minimum base is 2 and the maximum base is 36.
+  Only positive numbers are supported.
+  ```
+  select conv(15, 10, 2) --> 1111
+  ```
 * **tosize (nBytes)**<br>
   Returns a human readable size
   ```
