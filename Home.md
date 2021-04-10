@@ -130,6 +130,7 @@ The simplest way to extend SQLite is a using extensions. The application is dist
   If no match is found, then returns defValue. If defValue is omitted, then returns null.
   ```
   decode(1 < 2, false, 'NO', true, 'YES', '???') --> YES
+  decode(1 > 2, false, 'NO', true, 'YES', '???') --> NO
   ```
 
 * **crc32 (str)**<br>
@@ -153,7 +154,7 @@ The simplest way to extend SQLite is a using extensions. The application is dist
 * **strpart (str, delimiter, partno)**<br>
   Returns substring for a delimiter and a part number
   ```
-  select strpart('ab-cd-ef', '-', 2); --> 'cd'
+  select strpart('ab-cd-ef', '-', 2); --> cd
   select strpart('20.01.2021', '.', 3); --> 2021
   select strpart('20-01.2021', '-.', -1); --> 2021
   ```
@@ -187,6 +188,7 @@ Returns 1 if the argument is well-formed XML and 0, overwise.<br>
 * **xml_extract(xml, xpath)**<br>
 Extracts a node content or an attribute value.<br>
   ```
+  select xml_extract('<a>A</a>', 'a'); --> <a>A</a>
   select xml_extract('<a>A</a>', 'a/text()'); --> A
   select xml_extract('<a id = "1">A</a>', 'a/@id'); --> 1
   ```
@@ -194,23 +196,41 @@ Extracts a node content or an attribute value.<br>
 * **xml_append(xml, xpath, insertion, pos = after)**<br>
 Appends a node or an attribute based on the pos (one of `first`, `before`, `after`, `last`, `child` or `child first`/`child last`). The `child`-value is ignored for the attribute. The insertion should be valid (there is no check).<br>
   ```
-  select xml_append('<a>A</a><a>B</><a>C</a>', 'a[2]', '<b>D</b>', 'after'); --> 
-  select xml_append('<a>A</a><a>B</><a>C</a>', 'a[2]', '<b>D</b>', 'child'); --> 
-  select xml_append('<a>A</a><a id="1">B</><a id="2">C</a>', 'a/@id', 'x="2"', 'first'); --> 
+  select xml_append('<a>A</a><a>B</a><a>C</a>', 'a[2]', '<b>D</b>', 'after') xml; 
+  --> <a>A</a><a>B</a><b>D</b><a>C</a>
+ 
+  select xml_append('<a>A</a><a>B</a><a>C</a>', 'a[2]', '<b>D</b>', 'child') xml; 
+  --> <a>A</a><a>B<b>D</b></a><a>C</a>
+ 
+  select xml_append('<a>A</a><a id="1">B</a><a id="2">C</a>', 'a/@id', 'x="2"', 'first') xml; 
+  --> <a>A</a><a x="2" id="1">B</a><a x="2" id="2">C</a>
   ```
 
 * **xml_update(xml, xpath, replacement)**<br>
 Updates nodes or attributes. The replacement should be valid (there is no check). If the replacement is `NULL` then the call equals to **xml_remove(xml, path)**.<br>
+  ```
+  select xml_update('<a>A</a><a id="1">B</a><a id="2">C</a>', 'a[2]', '<b>D</b>');
+  --> <a>A</a><b>D</b><a id="2">C</a>
+
+  select xml_update('<a>A</a><a id="1">B</a><a id="2">C</a>', 'a/@id', '3');
+  --> <a>A</a><a id="3">B</a><a id="3">C</a>
+  ```
 
 * **xml_remove(xml, xpath)**<br>
-Remove nodes or attributes. 
+Remove nodes or attributes.<br>
+  ```
+  select xml_remove('<a>A</a><a id="1">B</a><a id="2">C</a>', 'a[2]');
+  --> <a>A</a><a id="2">C</a>
+
+  select xml_remove('<a>A</a><a id="1">B</a><a id="2">C</a>', 'a/@id');
+  --> <a>A</a><a>B</a><a>C</a>
+  ``` 
 		
 * **xml_each(xml, xpath)**<br>
-Is a table-valued function.
-```
-select * from xml_each('<a>A</a><a>B</a><a>C</a>', 'a/text()'); --> Three rows: A, B and C
-```
- 
+Is a table-valued function.<br>
+  ```
+  select * from xml_each('<a>A</a><a>B</a><a>C</a>', 'a/text()'); --> Three rows: A, B and C
+  ```
 </details>
 
 <details>
