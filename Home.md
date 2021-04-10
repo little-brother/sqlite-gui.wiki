@@ -190,6 +190,7 @@ Extracts a node content or an attribute value.<br>
   ```
   select xml_extract('<a>A</a>', 'a'); --> <a>A</a>
   select xml_extract('<a>A</a>', 'a/text()'); --> A
+  select xml_extract('<a>A</a><a>B</a>', 'a/text()', ','); --> A,B
   select xml_extract('<a id = "1">A</a>', 'a/@id'); --> 1
   ```
 
