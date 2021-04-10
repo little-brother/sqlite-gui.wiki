@@ -327,7 +327,7 @@ The using multi-thread mode (when each tab uses own connection) allowed to:
 * interrupt queries independently
 * make UI more responsive
 
-The app uses a one auxilary connection to fetch meta data and to work in tools and a separate connection for each editor tab (include the teminal tab). There are issues related with it: 
+:warning: The app uses a one auxilary connection to fetch meta data and to work in tools and a separate connection for each editor tab (include the teminal tab). There are issues related with it: 
 * `attach`, `detach` and `pragma` commands will only affect the tab that called them.
 * each tab (connection) has own `temp`-schema. So if you want share in-memory data between tabs you should use `shared`-schema instead.
 
