@@ -195,7 +195,8 @@ Extracts a node content or an attribute value.<br>
   ```
 
 * **xml_append(xml, xpath, insertion, pos = after)**<br>
-Appends a node or an attribute based on the pos (one of `first`, `before`, `after`, `last`, `child` or `child first`/`child last`). The `child`-value is ignored for the attribute. The insertion should be valid (there is no check).<br>
+Appends a node or an attribute based on the pos (one of `first`, `before`, `after`, `last`, `child` or `child first`/`child last`).<br>
+The `child` is ignored for the attribute. The insertion should be valid (there is no check).<br>
   ```
   select xml_append('<a>A</a><a>B</a><a>C</a>', 'a[2]', '<b>D</b>', 'after') xml; 
   --> <a>A</a><a>B</a><b>D</b><a>C</a>
@@ -231,6 +232,14 @@ Remove nodes or attributes.<br>
 It's a table-valued function.<br>
   ```
   select * from xml_each('<a>A</a><a>B</a><a>C</a>', 'a/text()'); --> Three rows: A, B and C
+  ```
+
+
+  :information_source: You can use `exec`-extension to import XML data from files
+  ```
+  create table xmlData as 
+  select line file, exec('powershell Get-Content D:/xmlFolder/' || line || ' -Encoding UTF8')
+  from exec('powershell Get-ChildItem -Path D:/xmlFolder -Name')
   ```
 </details>
 
