@@ -174,17 +174,43 @@ The simplest way to extend SQLite is a using extensions. The application is dist
 </details>
 
 <details>
-  <summary>Exec (custom)</summary>
-This extension is used to run any external app and grab its output e.g. get remote data by <code>curl</code>.<br>
+  <summary>XML (custom)</summary>
+Implements functions are useful for managing XML content stored in an SQLite database as text. Uses <a href="https://en.wikipedia.org/wiki/XPath#Syntax_and_semantics_(XPath_1.0)">XPath 1.0</a> to obtain a data.<br>
+
+* **xml_valid(xml)**<br>
+Returns 1 if the argument is well-formed XML and 0, overwise.<br>
+  ```
+  select xml_valid('<a>A</a>'); --> 1
+  select xml_valid('<a>A/a>'); --> 0
+  ```
+
+* **xml_extract(xml, xpath)**<br>
+Extracts a node content or an attribute value.<br>
+  ```
+  select xml_extract('<a>A</a>', 'a/text()'); --> A
+  select xml_extract('<a id = "1">A</a>', 'a/@id'); --> 1
+  ```
+
+* **xml_append(xml, xpath, insertion, pos = after)**<br>
+Appends a node or an attribute based on the pos (one of `first`, `before`, `after`, `last`, `child` or `child first`/`child last`). The `child`-value is ignored for the attribute. The insertion should be valid (there is no check).<br>
+  ```
+  select xml_append('<a>A</a><a>B</><a>C</a>', 'a[2]', '<b>D</b>', 'after'); --> 
+  select xml_append('<a>A</a><a>B</><a>C</a>', 'a[2]', '<b>D</b>', 'child'); --> 
+  select xml_append('<a>A</a><a id="1">B</><a id="2">C</a>', 'a/@id', 'x="2"', 'first'); --> 
+  ```
+
+* **xml_update(xml, xpath, replacement)**<br>
+Updates nodes or attributes. The replacement should be valid (there is no check). If the replacement is `NULL` then the call equals to **xml_remove(xml, path)**.<br>
+
+* **xml_remove(xml, xpath)**<br>
+Remove nodes or attributes. 
+		
+* **xml_each(xml, xpath)**<br>
+Is a table-valued function.
+```
+select * from xml_each('<a>A</a><a>B</a><a>C</a>', 'a/text()'); --> Three rows: A, B and C
+```
  
-* **exec(cmd, codepage = 'UTF16')**<br>
-Executes shell command and returns console output as result.<br>
-`Codepage` defines code page of command output and is a one of: `ANSI`, `CP437`, `UTF7`, `UTF8`, `UTF16`.
-If cmd starts from `powershell` and `codepage` is empty then `CP437` is used.
-  ```
-  select exec('powershell -nologo "Get-Content C:/data.txt"');
-  select * from exec('powershell Get-Content C:/data.txt -Encoding UTF8', 'CP437');
-  ```
 </details>
 
 <details>
@@ -220,6 +246,20 @@ Remarks
 * A result of a function is a json: `{"result": "ok", ...}` on done and `{"error": "<msg>"}` on error.
 * Use 32bit ODBC manager `C:\Windows\SysWOW64\odbcad32.exe` to define a local DSN.
 * You should install appropriate ODBC driver to gain access to [MySQL](https://dev.mysql.com/downloads/connector/odbc/), [PosgreSQL](https://odbc.postgresql.org/), [Mongo](https://github.com/mongodb/mongo-odbc-driver/releases), etc.
+</details>
+
+<details>
+  <summary>Exec (custom)</summary>
+This extension is used to run any external app and grab its output e.g. get remote data by <code>curl</code>.<br>
+ 
+* **exec(cmd, codepage = 'UTF16')**<br>
+Executes shell command and returns console output as result.<br>
+`Codepage` defines code page of command output and is a one of: `ANSI`, `CP437`, `UTF7`, `UTF8`, `UTF16`.
+If cmd starts from `powershell` and `codepage` is empty then `CP437` is used.
+  ```
+  select exec('powershell -nologo "Get-Content C:/data.txt"');
+  select * from exec('powershell Get-Content C:/data.txt -Encoding UTF8', 'CP437');
+  ```
 </details>
 
 <details>
@@ -337,7 +377,7 @@ Number values of `prefs`-table are stored in memory and overrided on exit. So th
     ```
     cd extensions
     gcc -I ../include -shared json1.c -o json1.dll -s -static-libgcc
-    g++ -I ../include -shared xml.cpp ../include/pugixml.cpp -o xml.dll -s -static
+    g++ -I ../include -shared xml.cpp ../include/pugixml.cpp -o xml.dll -s -static -DPUGIXML_NO_STL -Os
     ``` 
  * Use [Code::Blocks 17](https://sourceforge.net/projects/codeblocks/files/Binaries/17.12/Windows/) to build the app.<br>
    To support Windows 10 `-static-libstdc++` and `-static-libgcc` linker flags are required.
