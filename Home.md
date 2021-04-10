@@ -238,7 +238,7 @@ It's a table-valued function.<br>
   :information_source: You can use `exec`-extension to import XML data from files
   ```
   create table xmlData as 
-  select line file, exec('powershell Get-Content D:/xmlFolder/' || line || ' -Encoding UTF8')
+  select line file, exec('powershell Get-Content D:/xmlFolder/' || line || ' -Encoding UTF8') xml
   from exec('powershell Get-ChildItem -Path D:/xmlFolder -Name')
   ```
 </details>
