@@ -185,7 +185,7 @@ Returns 1 if the argument is well-formed XML and 0, overwise.<br>
   select xml_valid('<a>A/a>'); --> 0
   ```
 
-* **xml_extract(xml, xpath)**<br>
+* **xml_extract(xml, xpath, delim = "")**<br>
 Extracts a node content or an attribute value.<br>
   ```
   select xml_extract('<a>A</a>', 'a'); --> <a>A</a>
@@ -227,7 +227,7 @@ Remove nodes or attributes.<br>
   ``` 
 		
 * **xml_each(xml, xpath)**<br>
-Is a table-valued function.<br>
+It's a table-valued function.<br>
   ```
   select * from xml_each('<a>A</a><a>B</a><a>C</a>', 'a/text()'); --> Three rows: A, B and C
   ```
