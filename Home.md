@@ -240,7 +240,7 @@ It's a table-valued function.<br>
   create table xmlData as 
   select line file, exec('powershell Get-Content D:/xmlFolder/' || line || ' -Encoding UTF8') xml
   from exec('powershell Get-ChildItem -Path D:/xmlFolder -Name')
-  -- or from exec('powershell Get-ChildItem -Path D:/xmlFolder -recurse | select fullname -expandproperty fullname')
+  -- or 'powershell Get-ChildItem -Path D:/xmlFolder -recurse | select fullname -expandproperty fullname'
   ```
 </details>
 
