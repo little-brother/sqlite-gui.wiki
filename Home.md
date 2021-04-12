@@ -179,7 +179,7 @@ The simplest way to extend SQLite is a using extensions. The application is dist
 Implements functions are useful for managing XML content stored in an SQLite database as text. Uses <a href="https://en.wikipedia.org/wiki/XPath#Syntax_and_semantics_(XPath_1.0)">XPath 1.0</a> to obtain a data.<br>
 
 * **xml_valid(xml)**<br>
-Returns 1 if the argument is well-formed XML and 0, overwise.<br>
+Returns 1 if the argument is well-formed XML and 0, otherwise.<br>
   ```
   select xml_valid('<a>A</a>'); --> 1
   select xml_valid('<a>A/a>'); --> 0
