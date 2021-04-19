@@ -409,8 +409,10 @@ Number values of `prefs`-table are stored in memory and overrided on exit. So th
     gcc -I ../include -shared json1.c -o json1.dll -s -static-libgcc
     g++ -I ../include -shared xml.cpp ../include/pugixml.cpp -o xml.dll -s -static -DPUGIXML_NO_STL -Os
     ```
- * sqlite3.dll (with multiply ciphers; mingw64-32 is required)
+ * sqlite3.dll ([SQLite3 Multiply Ciphers](https://github.com/utelle/SQLite3MultipleCiphers); mingw64-32 is required)
    ```
+   set PATH=C:\mingw64\mingw32\bin;%PATH%
+   cd "%SQLite3MultipleCiphers%\src\"
    gcc -shared sqlite3mc.c -o sqlite3.dll -DSQLITE_ENABLE_DBSTAT_VTAB -DSQLITE_ENABLE_COLUMN_METADATA -DSQLITE_THREADSAFE=2 -DSQLITE_ENABLE_FTS4 -DSQLITE_ENABLE_FTS5 -DSQLITE_ENABLE_GEOPOLY -DSQLITE_ENABLE_RTREE -s -O3 -static -D_WINDOWS -DWIN32 -D_CRT_SECURE_NO_WARNINGS -D_CRT_SECURE_NO_DEPRECATE -D_CRT_NONSTDC_NO_WARNINGS -D_CRT_NONSTDC_NO_DEPRECATE -DNDEBUG -DSQLITE_API=__declspec(dllexport) -m32 -march=native
    ``` 
  * Use [Code::Blocks 17](https://sourceforge.net/projects/codeblocks/files/Binaries/17.12/Windows/) to build the app.<br>
