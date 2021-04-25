@@ -339,6 +339,8 @@ First column is identical to first result column, all next columns transform to 
 # Export/Import data via ODBC
 The app provides easy way to work with external data through ODBC-extension.The extension uses 32-bit drivers and supports only two data types `text` and `numeric` (double). Also each ODBC driver has own oddity/limitation that couldn't be fixed easily. 
 
+When configuring a 32 bit ODBC datasource for an Excel file created in Microsoft Office 2010 or above you need to have the driver for .xlsx files. The 32 bit version of this driver is not installed by default with Office 2013 or above. To add this driver you need to install the [Microsoft Access Database Engine 2010 Redistributable](https://www.microsoft.com/en-US/download/details.aspx?id=13255).
+
 ### Excel
 * `delete from <table>` returns `succeeded`-status without real deleting data.
 * An table could be referenced as `<tblname>$B23` that means worksheet `<tblname>` and cell `B23`.
