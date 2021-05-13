@@ -42,8 +42,7 @@ The data similar to next table will be considered as bars having groups `Moscow`
 Keep in mind
 * The order of first column doesn't have matter for line plots
 * The text values columns are ignored
-* If the first column has dates e.g. `15-01-2019`, `16-01-2019`, ..., `bars` type will be selected. <br>
-  To draw data as `line plot` query the first column as reverse order numbers e.g. `20190115`, `20190116`, ...
+* Dates in first colums should have `YYYY-MM-DD` or `YYYY-MM-DD HH:MI` (the separator can be any: `.`, `/` or `-`) format to draw data as `line plot`.
 * Charts is builded based on grid data. 
 
 # Quick references
