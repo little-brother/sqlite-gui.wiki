@@ -429,8 +429,8 @@ Below example for [standard](https://www.sqlite.org/src/dir?ci=tip&name=ext/misc
 This problem occurs for default Code::Block 17 gcc compiler (5.1.0). To build dlls without warnings the compiler needs to be updated to [latest version](https://osdn.net/projects/mingw/releases/) (9.2.0). But sometimes that's not enough.<br>
 It is worth noting: dll with a new unique name makes VirusTotal less suspicious. The next check will use a file hash.
 
-# OS support
-The app can be run on Windows XP and highter. If you need Windows 2000 support, let me know (it's possible with minor changes).
+# msftedit.dll
+This library is used for editors ([richedit control](https://docs.microsoft.com/en-us/windows/win32/controls/rich-edit-controls)). In Windows 10 this library (located at `C:\Windows\SysWOW64\msftedit.dll`) works [incorrect](https://github.com/little-brother/sqlite-gui/issues/25). That is why `msftedit.dll` from Windows 7 was added to distributive. 
 
 # Are you need more topics?
 Get into contact with me by email lb-im@ya.ru
