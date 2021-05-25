@@ -1,7 +1,7 @@
 # Charts
-The query result can be viewed as a chart. There are three type of chart: `lines`, `dots` and `bars`. The type is selected automatically based on first column (numbers or text).
+The query result can be viewed as a chart. There are three types of the chart: `lines`, `dots` and `bars`. The type is selected automatically based on a first column (numbers or text).
 
-The data similar to below will be considered as a `lines` with two line `B` and `D` (1, 10), (4, 30), (5, 20) and (1, 100), (2, 120), (4, 110), (5, 130) respectively.
+The data similar to below will be considered as a `lines`-chart with two line `B` and `D` (1, 10), (4, 30), (5, 20) and (1, 100), (2, 120), (4, 110), (5, 130) respectively.
 
 | A | B | C | D |
 |---|----|---|---|
@@ -10,7 +10,7 @@ The data similar to below will be considered as a `lines` with two line `B` and 
 | 4 | 30 | text3 | 110
 | 5 | 20 | text4 | 130 
 
-The data similar to next table will be considered as bars having groups `Moscow` and `London`. The `Moscow` group will be has two bars `B` and `D` with values `10` and `20` drawing in different colors. And `London` will be has `B` with `N/A` and `D` with `12`.
+The data similar to next table will be considered as `bars` having groups `Moscow` and `London`. The `Moscow` group will be has two bars `B` and `D` with values `10` and `20` drawing in different colors. And `London` will be has `B` with `N/A` and `D` with `12`.
 
 | A | B | C | D |
 |---|----|---|---|
@@ -21,7 +21,7 @@ The data similar to next table will be considered as bars having groups `Moscow`
   <summary>Try examples for yourself</summary>
   
   ```sql
-  -- Line plot
+  -- Lines
   select 1 A, 10 B, 'text1' C, 100 D
   union all
   select 2, null, 'text2', 120
