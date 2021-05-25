@@ -1,7 +1,7 @@
 # Charts
-The query result can be viewed as a chart. There are two type of chart: `line plot` and `bars`. The type is selected automatically based on first column (numbers or text).
+The query result can be viewed as a chart. There are three type of chart: `lines`, `dots` and `bars`. The type is selected automatically based on first column (numbers or text).
 
-The data similar to below will be considered as a `line plot` with two line `B` and `D` (1, 10), (4, 30), (5, 20) and (1, 100), (2, 120), (4, 110), (5, 130) respectively.
+The data similar to below will be considered as a `lines` with two line `B` and `D` (1, 10), (4, 30), (5, 20) and (1, 100), (2, 120), (4, 110), (5, 130) respectively.
 
 | A | B | C | D |
 |---|----|---|---|
@@ -40,10 +40,9 @@ The data similar to next table will be considered as bars having groups `Moscow`
 </details>
 
 Keep in mind
-* The order of first column doesn't have matter for line plots
-* The text values columns are ignored
-* Dates in first colums should have `YYYY-MM-DD` or `YYYY-MM-DD HH:MI` (the separator can be any: `.`, `/` or `-`) format to draw data as `line plot`.
-* Charts is builded based on grid data. 
+* The text columns are ignored
+* Dates should have `YYYY-MM-DD` or `YYYY-MM-DD HH:MI` (the separator can be any: `.`, `/` or `-`) format.
+* A chart is builded by a grid data and therefore is limited to 10 000 points.
 
 # Quick references
 If you have `id` in `table B` that referenced to a row in an another `table A` then you can view this row by `Alt + Click` with a simple preparation.
