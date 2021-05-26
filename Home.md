@@ -382,7 +382,8 @@ cli | Succeeded queries in a terminal
 diagrams | Table's positions on diagrams
 query_params | The values used for parametrized queries early
 
-Number values of `prefs`-table are stored in memory and overrided on exit. So their editing does not affect.
+Number values of `prefs`-table are stored in memory and overrided on exit. So their editing does not affect.<br>
+You can change `prefs`-values via terminal by `.set`-command.
 
 # Command line arguments 
   * Open the specified database at startup
