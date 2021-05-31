@@ -1,42 +1,28 @@
 # Charts
-The query result can be viewed as a chart. There are three types of the chart: `lines`, `dots` and `bars`. The type is selected automatically based on a first column (numbers or text).
+The query result can be viewed as a chart. There are several types of the chart: `lines`, `dots`, `areas`, `histogram` and `bars`. For example, the data below can be viewed as `lines` with `sale_dates` as axis-X and `items` and `revenue` as Y-values or as `bars` group by `city` and bars - `items` and `revenue`.
 
-The data similar to below will be considered as a `lines`-chart with two line `B` and `D` (1, 10), (4, 30), (5, 20) and (1, 100), (2, 120), (4, 110), (5, 130) respectively.
-
-| A | B | C | D |
-|---|----|---|---|
-| 1 | 10 | text1 |100 |
-| 2 | NULL | text2 | 120
-| 4 | 30 | text3 | 110
-| 5 | 20 | text4 | 130 
-
-The data similar to next table will be considered as `bars` having groups `Moscow` and `London`. The `Moscow` group will be has two bars `B` and `D` with values `10` and `20` drawing in different colors. And `London` will be has `B` with `N/A` and `D` with `12`.
-
-| A | B | C | D |
-|---|----|---|---|
-| Moscow | 10 | text1 | 20 |
-| London | NULL | text2 | 12
+| city | sale_date | items | revenue | comment |
+|---|---|---|---|---|
+|Moscow|2021-05-29|10|100|aaa|
+|London|2021-05-30|7|200|bbb|
+|Paris|2021-05-27|14|150|NULL|
+|Berlin|2021-05-31|20|250|ccc|
+|Cairo|2021-05-24|18|NULL|NULL|
 
 <details>
   <summary>Try examples for yourself</summary>
   
   ```sql
-  -- Lines
-  select 1 A, 10 B, 'text1' C, 100 D
+  select 'Moscow' city, '2021-05-29' sale_dates, 10 items, 100 revenue, 'aaa' comment
   union all
-  select 2, null, 'text2', 120
+  select 'London', '2021-05-30', 7, 200, 'bbb'
   union all
-  select 4, 30, 'text3', 110
+  select 'Paris', '2021-05-27', 14, 150, NULL
   union all
-  select 5, 20, 'text4', 130;
-
-  -- Bars
-  select 'Moscow' A, 10 B, 'text1' C, 20 D 
+  select 'Berlin', '2021-05-31', 20, 250, 'ccc'
   union all
-  select 'London', null, 'text2', 12;
+  select 'Cairo', '2021-05-24', 18, NULL, NULL
   ```
-  
-![View](https://raw.githubusercontent.com/little-brother/sqlite-gui/master/resources/charts.webp)
 </details>
 
 Keep in mind
