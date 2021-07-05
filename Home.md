@@ -33,7 +33,7 @@ Keep in mind
 # Quick references
 If you have `id` in `table B` that referenced to a row in an another `table A` then you can view this row by `Alt + Click` with a simple preparation.
 
-Open `refs`-table in `prefs.sqlite` or input `preferences.refs` and click by it in an editor.
+Open `refs`-table in `prefs.sqlite` and click by it in an editor.
 Column | Description
 ------------ | -------------
 dbname | Database filename e.g. test.sqlite
