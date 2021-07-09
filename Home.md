@@ -320,6 +320,18 @@ First column is identical to first result column, all next columns transform to 
   ```
 </details>
 
+
+<details>
+  <summary>Vsv (third party)</summary>
+
+  SQLite virtual table for reading VSV (Variably Separated Values), which are like CSV files, but subtly different.<br>
+  Check [source](https://github.com/little-brother/sqlite-gui/blob/master/extensions/vsv.c) to get more details.
+  ```
+  create virtual table temp.vsv using vsv(...);
+  select * from vsv;
+  ```
+</details>
+
 # Export/Import data via ODBC
 The app provides easy way to work with external data through ODBC-extension.The extension uses 32-bit drivers and supports only two data types `text` and `numeric` (double). Also each ODBC driver has own oddity/limitation that couldn't be fixed easily. 
 
