@@ -156,6 +156,11 @@ The simplest way to extend SQLite is a using extensions. The application is dist
   select tosize(1024) --> 1.00KB
   select tosize(2 * 1024 * 1024) --> 2.00MB
   ```
+* **levenshtein(str1, str2)**<br>
+  Calculates [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance) between two strings
+  ```
+  select levenshtein("9128 LEEWARD CIR, INDIANAPOLIS, IN", upper("9128 Leeward Circle, Indianapolis, IN")) --> 3
+  ```
 </details>
 
 <details>
