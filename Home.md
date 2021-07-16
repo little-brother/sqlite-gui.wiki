@@ -159,7 +159,7 @@ The simplest way to extend SQLite is a using extensions. The application is dist
 * **levenshtein(str1, str2)**<br>
   Calculates [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance) between two strings
   ```
-  select levenshtein("9128 LEEWARD CIR, INDIANAPOLIS, IN", upper("9128 Leeward Circle, Indianapolis, IN")) --> 3
+  select levenshtein('9128 LEEWARD CIR, INDIANAPOLIS, IN', upper('9128 Leeward Circle, Indianapolis, IN')) --> 3
   ```
 </details>
 
