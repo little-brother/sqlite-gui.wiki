@@ -442,7 +442,7 @@ You can change `prefs`-values via terminal by `.set`-command.
    mingw32-g++.exe -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -U__STRICT_ANSI__ -Iinclude -c .\src\utils.cpp -o obj\src\utils.o
    mingw32-g++.exe -Llib -o bin\Release\sqlite-gui.exe obj\src\dialogs.o obj\src\http.o obj\src\main.o obj\src\prefs.o obj\src\tools.o obj\src\utils.o  obj\src\resource.res -static -m32 -s  -lgdi32 -luser32 -lkernel32 -lcomctl32 -lgdiplus -lcomdlg32 -lshlwapi -lmsimg32 -lwininet -lws2_32 -lsqlite3 -mwindows
    ``` 
-   or use [Code::Blocks 17](https://sourceforge.net/projects/codeblocks/files/Binaries/17.12/Windows/) with installed mingw32. To support Windows 10 `-static` linker flag is required.
+   or use [Code::Blocks 17](https://sourceforge.net/projects/codeblocks/files/Binaries/17.12/Windows/) with installed [mingw32](https://osdn.net/projects/mingw/). To support Windows 10 `-static` linker flag is required.
 
 # Virus warnings
 Some antiviruses [don't like](https://stackoverflow.com/questions/62364507/compiled-c-executable-is-detected-as-a-virus-by-windows-defender) a small dlls. This is a known [issue](https://github.com/little-brother/sqlite-gui/issues/3). <br>
