@@ -371,17 +371,28 @@ The another one option to more parallel opportunities is a using [Write-Ahead Lo
 The app supports encryption through a `vfs`-extension provided by [SQLite3 Multiple Ciphers](https://github.com/utelle/SQLite3MultipleCiphers). This extension is built into `sqlite3.dll`. If you don't need encryption, use `*-no-ciphers` distributive version with original `sqlite3.dll`. 
 
 # REST API web server
-This feature allows to manipulate (do [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) operations) in SQLite database via `http`-requests. It can be useful for those who need to emulate site backend or a microservice. Available links are builded automatically based on metadata. The feature is disabled by default in `Settings`. After turning on, the server will be available via `http:\\127.0.0.1:3000`. 
+This feature allows to manipulate (do [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) operations) in SQLite database via `http`-requests. It can be useful for those who need to emulate site backend or a microservice. Available links are builded automatically based on metadata. The feature is disabled by default in `Settings`. After turning on, the server will be available via `http:\\127.0.0.1:3000`.<br> 
+**Limitation**: A table should have a single column primary key for CRUD.
 
 Method | Url |  Description
 -------|-------|------
-GET | [`/:table`](a "e.g. /books") | Returns all rows from `:table`
-GET | [`/:table/:id`](a "e.g. /books/10") | Get row from `:table` with primary key equals to `:id`
-POST | [`/:table`](a "e.g. /books with {\"title\": \"ABC\", \"price\": 5} as request body") | Insert a new row by a request body. Keys without existent columns will be ignored. Returns `{"id": 3}` on success.
-PUT | [`/:table/:id`](a "e.g. /books/3 with {\"title\": \"NEW\"} as request body") | Update row. Keys without existent columns will be ignored. Returns `{"id": 3}` on success.
-DELETE | [`/:table/:id`](a "e.g. /books/3") | Delete row by `:id`. Returns `{"id": 3}` on success.
+GET | /:table?:tail | Returns all rows by query `select * from :table :tail`
+GET | /:table/:id | Get row from `:table` with primary key equals to `:id`
+POST | /:table | Insert a new row by a request body. Keys without existent columns will be ignored.
+PUT | /:table/:id | Update row. Keys without existent columns will be ignored.
+DELETE | /:table/:id | Delete row by `:id`
 
-**Limitation**: A table should have a single column primary key for CRUD.
+`POST`, `PUT` and `DELETE` methods return an object id e.g. `{"id": 10}` on success.
+
+### Request examples
+Method | Url |  Body
+---|---|----
+GET | /books?limit 100 
+GET | /books?where price > 10 | 
+GET | /books/10 | 
+POST | /books | {"title": "ABC", "price": 5}
+PUT | /books/10 | {"title": "NEW"} 
+DELETE | /books/10 | 
 
 # prefs.sqlite 
 Table | Description
