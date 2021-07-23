@@ -381,7 +381,7 @@ POST | [`/:table`](a "e.g. /books with {\"title\": \"ABC\", \"price\": 5} as req
 PUT | [`/:table/:id`](a "e.g. /books/3 with {\"title\": \"NEW\"} as request body") | Update row. Keys without existent columns will be ignored. Returns `{"id": 3}` on success.
 DELETE | [`/:table/:id`](a "e.g. /books/3") | Delete row by `:id`. Returns `{"id": 3}` on success.
 
-**Limitation**: A table should have single column primary key for CRUD.
+**Limitation**: A table should have a single column primary key for CRUD.
 
 # prefs.sqlite 
 Table | Description
