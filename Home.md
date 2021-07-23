@@ -370,6 +370,19 @@ The another one option to more parallel opportunities is a using [Write-Ahead Lo
 # Database encryption
 The app supports encryption through a `vfs`-extension provided by [SQLite3 Multiple Ciphers](https://github.com/utelle/SQLite3MultipleCiphers). This extension is built into `sqlite3.dll`. If you don't need encryption, use `*-no-ciphers` distributive version with original `sqlite3.dll`. 
 
+# REST API web server
+This feature allows to manipulate (do [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) operations) in SQLite database via `http`-requests. It can be useful for those who need to emulate site backend or a microservice. Available links are builded automatically based on metadata. The feature is disabled by default in `Settings`. After turning on, the server will be available via `http:\\127.0.0.1:3000`. 
+
+Method | Url |  Description
+-------|-------|------
+GET | [`/:table`](a "e.g. /books") | Returns all rows from `:table`
+GET | [`/:table/:id`](a "e.g. /books/10") | Get row from `:table` with primary key equals to `:id`
+POST | [`/:table`](a "e.g. /books with {\"title\": \"ABC\", \"price\": 5} as request body") | Insert a new row by a request body. Keys without existent columns will be ignored. Returns `{"id": 3}` on success.
+PUT | [`/:table/:id`](a "e.g. /books/3 with {\"title\": \"NEW\"} as request body") | Update row. Keys without existent columns will be ignored. Returns `{"id": 3}` on success.
+DELETE | [`/:table/:id`](a "e.g. /books/3") | Delete row by `:id`. Returns `{"id": 3}` on success.
+
+**Limitation**: A table should have single column primary key for CRUD.
+
 # prefs.sqlite 
 Table | Description
 ------------ | -------------
