@@ -378,6 +378,7 @@ Method | Url |  Description
 -------|-------|------
 GET | /:table?:tail | Returns all rows by query `select * from :table :tail`
 GET | /:table/:id | Get row from `:table` with primary key equals to `:id`
+GET | /:table/:id/:fktable | Get linked rows in `:fktable` by foreign key
 POST | /:table | Insert a new row by a request body. Keys without existent columns will be ignored.
 PUT | /:table/:id | Update row. Keys without existent columns will be ignored.
 DELETE | /:table/:id | Delete row by `:id`
@@ -390,6 +391,7 @@ Method | Url |  Body
 GET | /books?limit 100 
 GET | /books?where price > 10 | 
 GET | /books/10 | 
+GET | /employees/7/orders | 
 POST | /books | {"title": "ABC", "price": 5}
 PUT | /books/10 | {"title": "NEW"} 
 DELETE | /books/10 | 
