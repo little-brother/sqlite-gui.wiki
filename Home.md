@@ -371,7 +371,7 @@ The another one option to more parallel opportunities is a using [Write-Ahead Lo
 The app supports encryption through a `vfs`-extension provided by [SQLite3 Multiple Ciphers](https://github.com/utelle/SQLite3MultipleCiphers). This extension is built into `sqlite3.dll`. If you don't need encryption, use `*-no-ciphers` distributive version with original `sqlite3.dll`. 
 
 # REST API web server
-This feature allows to manipulate (do [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) operations) in SQLite database via `http`-requests. It can be useful for those who need to emulate site backend or a microservice. Available links are builded automatically based on metadata. The feature is disabled by default in `Settings`. After turning on, the server will be available via `http:\\127.0.0.1:3000`.<br> 
+This feature allows to manipulate (do [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) operations) in SQLite database via `http`-requests. It can be useful for those who need to emulate site backend or a microservice. Available links are builded automatically based on metadata. The feature is disabled by default in `Settings`. After turning on, the server will be available at `http:\\127.0.0.1:3000`.<br> 
 **Limitation**: A table should have a single column primary key for CRUD.
 
 Method | Url |  Description
