@@ -80,6 +80,17 @@ The simplest way to extend SQLite is a using extensions. The application is dist
 </details>
 
 <details>
+  <summary>Fileio (standard)</summary>
+
+  Implements SQL functions `readfile` and `writefile`, and eponymous virtual type `fsdir`. 
+  ```
+  select readfile('D:/data/1.txt')
+  select writefile('D:/data/' || id, data) from myblobs
+  select * from dsdir('D:/data')
+  ```
+</details>
+
+<details>
   <summary>Series (standard)</summary>
 
   Provides a one table function `generate_series`
