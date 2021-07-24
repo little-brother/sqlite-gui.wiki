@@ -376,25 +376,25 @@ This feature allows to manipulate (do [CRUD](https://en.wikipedia.org/wiki/Creat
 
 Method | Url |  Description
 -------|-------|------
-GET | /:table?:tail | Returns all rows by query `select * from :table :tail`
-GET | /:table/:id | Get row from `:table` with primary key equals to `:id`
-GET | /:table/:id/:fktable | Get linked rows in `:fktable` by foreign key
-POST | /:table | Insert a new row by a request body. Keys without existent columns will be ignored.
-PUT | /:table/:id | Update row. Keys without existent columns will be ignored.
-DELETE | /:table/:id | Delete row by `:id`
+GET | /api/:table?:tail | Returns all rows by query `select * from :table :tail`
+GET | /api/:table/:id | Get row from `:table` with primary key equals to `:id`
+GET | /api/:table/:id/:fktable | Get linked rows in `:fktable` by foreign key
+POST | /api/:table | Insert a new row by a request body. Keys without existent columns will be ignored.
+PUT | /api/:table/:id | Update row. Keys without existent columns will be ignored.
+DELETE | /api/:table/:id | Delete row by `:id`
 
 `POST`, `PUT` and `DELETE` methods return an object id e.g. `{"id": 10}` on success.
 
 ### Request examples
 Method | Url |  Body
 ---|---|----
-GET | /books?limit 100 
-GET | /books?where price > 10 | 
-GET | /books/10 | 
-GET | /employees/7/orders | 
-POST | /books | {"title": "ABC", "price": 5}
-PUT | /books/10 | {"title": "NEW"} 
-DELETE | /books/10 | 
+GET | /api/books?limit 100 
+GET | /api/books?where price > 10 | 
+GET | /api/books/10 | 
+GET | /api/employees/7/orders | 
+POST | /api/books | {"title": "ABC", "price": 5}
+PUT | /api/books/10 | {"title": "NEW"} 
+DELETE | /api/books/10 | 
 
 # prefs.sqlite 
 Table | Description
