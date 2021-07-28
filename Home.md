@@ -52,6 +52,10 @@ select * from t where id > @id;
 select * from t where name like '%' || ?txt || '%';
 ```
 The binding dialog will be appeared on the query execution.
+
+# Query shortcuts
+You can create shortcuts for commonly used queries in editor. There are three predefined shortcuts: `Alt + F1` returns a table info, `Ctrl + 1` - first 100 rows and `Ctrl + 2` - row count. You can create new shortcuts for your own queries or redefine these by `Query` > `Shortcuts` in the main menu. After you hit a shortcut keys, application will get selection (or word under caret), substitute the selection instead of `$SUB$` and execute the resulting query. Herewith, the text in the editor will not be changed.<br>
+Check [the next video](https://www.youtube.com/watch?v=O7H4AgDIS4Y) for SSMS with the similar feature, if you have any questions.
  
 # Data generator
 You can define your own "type" in a dropdown box on the right side of column name e.g. `animal` with values `cat`, `dog`, `hare` and `fox`. Open `generators`-table in `prefs.sqlite`. You need to add four rows with `type` equals to `animal` and `value` one of `cat`, `dog`, `hare` and `fox`. That's all. 
