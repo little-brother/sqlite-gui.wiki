@@ -62,14 +62,6 @@ You can define your own "type" in a dropdown box on the right side of column nam
 
 # Extensions
 The simplest way to extend SQLite is a using extensions. The application is distributed with a pack of extensions.
-<details>
-  <summary>Math (standard)</summary>
-
-  The extension (renamed [extension-functions.c](https://www.sqlite.org/contrib/download/extension-functions.c?get=25)) provides mathematical and string extension functions for SQL queries.
-* Math: acos, asin, atan, atn2, atan2, acosh, asinh, atanh, difference, degrees, radians, cos, sin, tan, cot, cosh, sinh, tanh, coth, exp, log, log10, power, sign, sqrt, square, ceil, floor, pi. 
-* String: replicate, charindex, leftstr, rightstr, ltrim, rtrim, trim, replace, reverse, proper, padl, padr, padc, strfilter. 
-* Aggregate: stdev, variance, mode, median, lower_quartile, upper_quartile. 
-</details>
 
 <details>
   <summary>Json1 (standard)</summary>
@@ -298,40 +290,6 @@ If cmd starts from `powershell` and `codepage` is empty then `CP437` is used.
 </details>
 
 <details>
-  <summary>Transform (custom)</summary>
-Provides data transformation operations.<br>
-
-* **pivot (query, target)**<br>
-  Calculate a pivot table and put the result into a target table. If the target table exists then it will be recreated.<br>
-  First column is identical to first result column, values of second column used as result columns, values of third columns used as result values.
-  ```
-  select pivot('select manager, product, qty from orders', 'mytable');
-  select pivot('select manager, strftime('01-%m-%Y', saledate) date, qty from orders', 'mytable');
-  ```
-
-* **unpivot (query, target)**<br>
-Calculate a unpivot table and put the result into a target table. If the target table exists then it will be recreated.<br>
-First column is identical to first result column, all next columns transform to values of `c1`-column, values of these columns put to `c2`-column.
-  ```
-  select unpivot('select manager, milk, eggs, bread from pivot_orders', 'mytable') --> manager, c1, c2`
-  ```
-
-* **jsontable(json, target)**<br>
-  Transform json array to table. If the target table exists then it will be recreated.
-  ```
-  select jsontable('["a", "b"]', 'mytable'); --> create "mytable" with "c1" columns and two rows "a" and "b"
-  select jsontable('[{"a": 10, "b": 20}, {"a": 100, "b": 200}]', 'mytable'); --> create and fill "mytable" with "a" and "b" columns
-  select jsontable('[["10", "20"], ["100", "200"]]', 'mytable'); --> create and fill "mytable" with "c1" and "c2" columns
-  ```
-
-* **txttable(text, target)**<br>
-  Split text by lines and put result to target table. If the target table exists then it will be recreated.
-  ```
-  select txttable('line1'|| x'0d' || x'0a' || 'line2'|| x'0a' || 'line3', 'mytable'); --> create "mytable" with "c1" column and 3 rows: "line1", "line2" and "line3"
-  ```
-</details>
-
-<details>
   <summary>Icu (third party)</summary>
 
   Adds partial support for national symbols.
@@ -444,10 +402,10 @@ You can change `prefs`-values via terminal by `.set`-command.
   * sqlite3.dll + sqlite3.def
     ```
     // original
-    gcc -shared -Wl,--output-def=sqlite3.def sqlite3.c -o sqlite3.dll -DSQLITE_ENABLE_DBSTAT_VTAB -DSQLITE_ENABLE_COLUMN_METADATA -DSQLITE_THREADSAFE=2 -DSQLITE_ENABLE_FTS4 -DSQLITE_ENABLE_FTS5 -DSQLITE_ENABLE_GEOPOLY -DSQLITE_ENABLE_RTREE -s -O2 -static
+    gcc -shared -Wl,--output-def=sqlite3.def sqlite3.c -o sqlite3.dll -DSQLITE_ENABLE_DBSTAT_VTAB -DSQLITE_ENABLE_COLUMN_METADATA -DSQLITE_THREADSAFE=2 -DSQLITE_ENABLE_FTS4 -DSQLITE_ENABLE_FTS5 -DSQLITE_ENABLE_GEOPOLY -DSQLITE_ENABLE_RTREE -DSQLITE_ENABLE_MATH_FUNCTIONS -s -O2 -static
 
     // SQLite3 Multiple Ciphers version, mingw64-32 is required
-    gcc -shared sqlite3mc.c -o sqlite3.dll -DSQLITE_SECURE_DELETE -DSQLITE_ENABLE_DBSTAT_VTAB -DSQLITE_ENABLE_COLUMN_METADATA -DSQLITE_THREADSAFE=2 -DSQLITE_ENABLE_FTS4 -DSQLITE_ENABLE_FTS5 -DSQLITE_ENABLE_GEOPOLY -DSQLITE_ENABLE_RTREE -D_WINDOWS -DWIN32 -DNDEBUG -DSQLITE_API=__declspec(dllexport) -m32 -s -O2 -static -msse4 -maes
+    gcc -shared sqlite3mc.c -o sqlite3.dll -DSQLITE_SECURE_DELETE -DSQLITE_ENABLE_DBSTAT_VTAB -DSQLITE_ENABLE_COLUMN_METADATA -DSQLITE_THREADSAFE=2 -DSQLITE_ENABLE_FTS4 -DSQLITE_ENABLE_FTS5 -DSQLITE_ENABLE_GEOPOLY -DSQLITE_ENABLE_RTREE -DSQLITE_ENABLE_MATH_FUNCTIONS -D_WINDOWS -DWIN32 -DNDEBUG -DSQLITE_API=__declspec(dllexport) -m32 -s -O2 -static -msse4 -maes
     ```
  * libsqlite3.a
     ```
