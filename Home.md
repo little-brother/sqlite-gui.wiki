@@ -385,10 +385,27 @@ diagrams | Table's positions on diagrams
 query_params | The values used for parametrized queries early
 help | Strings for popup help. 
 
+You can add own strings to `help` table. But don't change existing rows because the table will be updated automatically by new release and you'll lose your changes. The best way to change them or add something is just let me know.
+
 Number values of `prefs`-table are stored in memory and overrided on exit. So their editing does not affect.<br>
 You can change `prefs`-values via terminal by `.set`-command.
 
-You can add own strings to `help` table. But don't change existing rows because the table will be updated automatically by new release and you'll lose your changes. The best way to change them or add something is just let me know.
+<details>
+  <summary>Settings available only through the terminal</summary>
+
+  Option | Default | Description
+  ------------ | ---- | ---------
+  cli-font-size | 8 | The terminal's output font size
+  cli-row-limit | 10 | Row limit in query result in the terminal output
+  backup-prefs | 0 | Backup `prefs.sqlite` on start
+  use-highlight | 1 | Enable/Disable text highlighting in editors 
+  use-legacy-rename | 0 | Equals to `pragma legacy_alter_table = ?1`
+  last-update-check | 0 | Last check date in `YYMMDD`-format
+  help-version | 0 | The value is compared with release on startup.<br>`Help` table will be updated if they are different. 
+  http-server-debug | 0 | Debug REST API web server to `http-debug.txt`
+  color-keyword<br>color-function<br>color-quoted<br>color-comment<br>color-parenthesis| 0xC80000<br>0xFF5C00<br>0x00C800<br>0x0000FF<br>0xFFFF7F | The editor's colors in `BGR`-format. 
+
+</details>
 
 # Command line arguments 
   * Open the specified database at startup
