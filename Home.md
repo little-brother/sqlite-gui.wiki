@@ -403,8 +403,8 @@ You can change `prefs`-values via terminal by `.set`-command.
   last-update-check | 0 | Last check date in `YYMMDD`-format
   help-version | 0 | The value is compared with release on startup.<br>`Help` table will be updated if they are different. 
   http-server-debug | 0 | Debug REST API web server to `http-debug.txt`
-  color-keyword<br>color-function<br>color-quoted<br>color-comment<br>color-parenthesis| 0xC80000<br>0xFF5C00<br>0x00C800<br>0x0000FF<br>0xFFFF7F | The editor's colors in `BGR`-format. 
-
+  color-keyword<br>color-function<br>color-quoted<br>color-comment<br>color-parenthesis| 0xC80000<br>0xFF5C00<br>0x00C800<br>0x0000FF<br>0xFFFF7F | The editor's colors in `BGR`-format.  
+  format-keyword-case<br>format-function-case| 1 | Define how query formatter works with keywords and functions<br>0 - don't change<br> 1 - use lower case<br> 2 - use upper case
 </details>
 
 # Command line arguments 
