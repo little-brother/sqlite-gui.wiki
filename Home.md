@@ -451,12 +451,12 @@ You can change `prefs`-values via terminal by `.set`-command.
    or use [Code::Blocks 17](https://sourceforge.net/projects/codeblocks/files/Binaries/17.12/Windows/) with installed [mingw32](https://osdn.net/projects/mingw/). To support Windows 10 `-static` linker flag is required.
 
 # Virus warnings
-Some antiviruses [don't like](https://stackoverflow.com/questions/62364507/compiled-c-executable-is-detected-as-a-virus-by-windows-defender) a small dlls. This is a known [issue](https://github.com/little-brother/sqlite-gui/issues/3). <br>
+Some antiviruses [don't like](https://stackoverflow.com/questions/62364507/compiled-c-executable-is-detected-as-a-virus-by-windows-defender) a small exe/dlls. This is a known issues [1](https://github.com/little-brother/sqlite-gui/issues/3), [2](https://github.com/little-brother/sqlite-gui/issues/75). <br>
 Below example for [standard](https://www.sqlite.org/src/dir?ci=tip&name=ext/misc) SQLite extensions are builded by `gcc -I ../include -shared x.c -o x.dll -s`
 * [series.dll](https://www.virustotal.com/gui/file/51ad7435b59bde8692b49260a1c29928ee3a4a65bf57818ac8ad0bd5d7fe279e/detection) - 15 warnings
 * [uuid.dll](https://www.virustotal.com/gui/file/0e3dfbc81f8969bec128c8b4bdd3059f7b0442fd827543856d1f21e953b81def/detection) - 37 warnings
 
-This problem occurs for default Code::Block 17 gcc compiler (5.1.0). To build dlls without warnings the compiler needs to be updated to [latest version](https://osdn.net/projects/mingw/releases/) (9.2.0). But sometimes that's not enough.<br>
+This problem occurs for default Code::Block 17 gcc compiler (5.1.0). To build dlls less/without warnings the compiler needs to be updated to [latest version](https://osdn.net/projects/mingw/releases/) (9.2.0). But sometimes that's not enough: there is opinion that antiviruses don't like a non-msvcrt (gcc) entry point.<br>
 It is worth noting: dll with a new unique name makes VirusTotal less suspicious. The next check will use a file hash.
 
 # msftedit.dll
