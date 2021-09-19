@@ -417,6 +417,10 @@ You can change `prefs`-values via terminal by `.set`-command.
     ```  
     sqlite-gui D:/databases/bookstore.sqlite books
     ```
+  * Import CSV file with default settings
+    ```  
+    sqlite-gui D:/databases/bookstore.sqlite import-csv "D:/data/my file.csv" my_table
+    ```
   Use quotes if a database path or a table name contains a space or another special symbols. 
 
 # How to build
