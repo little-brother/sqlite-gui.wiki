@@ -401,6 +401,7 @@ You can change `prefs`-values via terminal by `.set`-command.
   backup-prefs | 0 | Backup `prefs.sqlite` on start
   use-highlight | 1 | Enable/Disable text highlighting in editors 
   use-legacy-rename | 0 | Equals to `pragma legacy_alter_table = ?1`
+  max-column-width | 400 | Max column width in a resultset. Set to `0` to turn off this limitation.
   last-update-check | 0 | Last check date in `YYMMDD`-format
   help-version | 0 | The value is compared with release on startup.<br>`Help` table will be updated if they are different. 
   http-server-debug | 0 | Debug REST API web server to `http-debug.txt`
@@ -450,14 +451,14 @@ You can change `prefs`-values via terminal by `.set`-command.
     ```
  * Application
    ```
-   mingw32-g++.exe -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -U__STRICT_ANSI__ -Iinclude -c .\src\dialogs.cpp -o obj\src\dialogs.o
-   mingw32-g++.exe -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -U__STRICT_ANSI__ -Iinclude -c .\src\http.cpp -o obj\src\http.o
-   mingw32-g++.exe -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -U__STRICT_ANSI__ -Iinclude -c .\src\main.cpp -o obj\src\main.o
-   mingw32-g++.exe -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -U__STRICT_ANSI__ -Iinclude -c .\src\prefs.cpp -o obj\src\prefs.o
-   mingw32-g++.exe -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -U__STRICT_ANSI__ -Iinclude -c .\src\utils.cpp -o obj\src\utils.o
-   mingw32-g++.exe -Llib -o bin\Release\sqlite-gui.exe obj\src\dialogs.o obj\src\http.o obj\src\main.o obj\src\prefs.o obj\src\tools.o obj\src\utils.o  obj\src\resource.res -static -m32 -s  -lgdi32 -luser32 -lkernel32 -lcomctl32 -lgdiplus -lcomdlg32 -lshlwapi -lmsimg32 -lwininet -lws2_32 -lsqlite3 -mwindows
+   g++.exe -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -U__STRICT_ANSI__ -Iinclude -c .\src\dialogs.cpp -o obj\src\dialogs.o
+   g++.exe -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -U__STRICT_ANSI__ -Iinclude -c .\src\http.cpp -o obj\src\http.o
+   g++.exe -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -U__STRICT_ANSI__ -Iinclude -c .\src\main.cpp -o obj\src\main.o
+   g++.exe -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -U__STRICT_ANSI__ -Iinclude -c .\src\prefs.cpp -o obj\src\prefs.o
+   g++.exe -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -U__STRICT_ANSI__ -Iinclude -c .\src\utils.cpp -o obj\src\utils.o
+   g++.exe -Llib -o bin\Release\sqlite-gui.exe obj\src\dialogs.o obj\src\http.o obj\src\main.o obj\src\prefs.o obj\src\tools.o obj\src\utils.o  obj\src\resource.res -static -m32 -s  -lgdi32 -luser32 -lkernel32 -lcomctl32 -lgdiplus -lcomdlg32 -lshlwapi -lmsimg32 -lwininet -lws2_32 -lsqlite3 -mwindows
    ``` 
-   or use [Code::Blocks 17](https://sourceforge.net/projects/codeblocks/files/Binaries/17.12/Windows/) with installed [mingw32](https://osdn.net/projects/mingw/). To support Windows 10 `-static` linker flag is required.
+   or use [Code::Blocks 17](https://sourceforge.net/projects/codeblocks/files/Binaries/17.12/Windows/) with installed [mingw64](https://www.mingw-w64.org/)(MingW-W64-builds). To support Windows 10 `-static` linker flag is required.
 
 # Virus warnings
 Some antiviruses [don't like](https://stackoverflow.com/questions/62364507/compiled-c-executable-is-detected-as-a-virus-by-windows-defender) a small exe/dlls. These are a known issues [1](https://github.com/little-brother/sqlite-gui/issues/3), [2](https://github.com/little-brother/sqlite-gui/issues/75). <br>
