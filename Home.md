@@ -1,3 +1,9 @@
+# Distributive versions
+There are 4 different versions: 32 and 64-bit, with encryption support and without.<br>
+The encryption version uses [modified sqlite3.dll](https://utelle.github.io/SQLite3MultipleCiphers/). The no-encryption version uses standard library. Both `sqlite3.dll` libraries are built from source by [mingw64](https://www.mingw-w64.org/)-compiler.<br>
+
+32-bit application can be run on both 32 and 64-bit OS system. But Windows 10 64-bit has [incompatible](https://github.com/little-brother/sqlite-gui/issues/25) library for [editor control]((https://docs.microsoft.com/en-us/windows/win32/controls/rich-edit-controls). That is why `msftedit.dll` from Windows 7 was added to 32-bit distributives.
+
 # Charts
 The query result can be viewed as a chart. There are several types of the chart: `lines`, `dots`, `areas`, `histogram` and `bars`. For example, the data below can be viewed as `lines` with `sale_dates` as axis-X and `items` and `revenue` as Y-values or as `bars` group by `city` and bars - `items` and `revenue`.
 
@@ -468,9 +474,6 @@ Below example for [standard](https://www.sqlite.org/src/dir?ci=tip&name=ext/misc
 
 This problem occurs for default Code::Block 17 gcc compiler (5.1.0). To build dlls less/without warnings the compiler needs to be updated to [latest version](https://osdn.net/projects/mingw/releases/) (9.2.0). But sometimes that's not enough: there is opinion that antiviruses don't like a non-msvcrt (gcc) entry point.<br>
 It is worth noting: dll with a new unique name makes VirusTotal less suspicious. The next check will use a file hash.
-
-# msftedit.dll
-This library is used for editors ([richedit control](https://docs.microsoft.com/en-us/windows/win32/controls/rich-edit-controls)). In Windows 10 this library (located at `C:\Windows\SysWOW64\msftedit.dll`) works [incorrect](https://github.com/little-brother/sqlite-gui/issues/25). That is why `msftedit.dll` from Windows 7 was added to distributive. 
 
 # Are you need more topics?
 Get into contact with me by email lb-im@ya.ru
