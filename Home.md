@@ -2,7 +2,7 @@
 There are 4 different versions: 32 and 64-bit, with encryption support and without.<br>
 The encryption version uses [modified sqlite3.dll](https://utelle.github.io/SQLite3MultipleCiphers/). The no-encryption version uses standard library. Both `sqlite3.dll` libraries are built from source by [mingw64](https://www.mingw-w64.org/)-compiler.<br>
 
-32-bit application can be run on both 32 and 64-bit OS system. But Windows 10 64-bit has [incompatible](https://github.com/little-brother/sqlite-gui/issues/25) library for [editor control]((https://docs.microsoft.com/en-us/windows/win32/controls/rich-edit-controls). That is why `msftedit.dll` from Windows 7 was added to 32-bit distributives.
+32-bit application can be run on both 32 and 64-bit OS system. But Windows 10 64-bit has [incompatible](https://github.com/little-brother/sqlite-gui/issues/25) library for [editor control](https://docs.microsoft.com/en-us/windows/win32/controls/rich-edit-controls). That is why `msftedit.dll` from Windows 7 was added to 32-bit distributives.
 
 # Charts
 The query result can be viewed as a chart. There are several types of the chart: `lines`, `dots`, `areas`, `histogram` and `bars`. For example, the data below can be viewed as `lines` with `sale_dates` as axis-X and `items` and `revenue` as Y-values or as `bars` group by `city` and bars - `items` and `revenue`.
