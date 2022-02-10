@@ -63,7 +63,18 @@ The binding dialog will be appeared on the query execution.
 # Query shortcuts
 You can create shortcuts for commonly used queries in editor. There are three predefined shortcuts: `Alt + F1` returns a table info, `Ctrl + 1` - first 100 rows and `Ctrl + 2` - row count. You can create new shortcuts for your own queries or redefine these by `Query` > `Shortcuts` in the main menu. After you hit a shortcut keys, application will get selection (or word under caret), substitute the selection instead of `$SUB$` and execute the resulting query. Herewith, the text in the editor will not be changed.<br>
 Check [the next video](https://www.youtube.com/watch?v=O7H4AgDIS4Y) for SSMS with the similar feature, if you have any questions.
- 
+
+# Custom functions
+These functions are allowed to extend SQLite within the application. Each function has a name and a SQL code implementation (`select`-statement with one returning value). Use `?1`, `?2`, ... as function arguments e.g.
+```
+select max(?1, ?2) + max(?2, ?3)
+```
+
+You can use `exec`-extension to call a non-SQL code
+```
+select exec('powershell -nologo ""Get-Content ?1""')
+select exec('python ?1.py ?2 ?3')
+``` 
 # Data generator
 You can define your own "type" in a dropdown box on the right side of column name e.g. `animal` with values `cat`, `dog`, `hare` and `fox`. Open `generators`-table in `prefs.sqlite`. You need to add four rows with `type` equals to `animal` and `value` one of `cat`, `dog`, `hare` and `fox`. That's all. 
 
