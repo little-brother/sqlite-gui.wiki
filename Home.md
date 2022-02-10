@@ -75,6 +75,7 @@ You can use `exec`-extension to call a non-SQL code
 select exec('powershell -nologo ""Get-Content ?1""')
 select exec('python ?1.py ?2 ?3')
 ``` 
+At this time only scalar functions are supported.
 # Data generator
 You can define your own "type" in a dropdown box on the right side of column name e.g. `animal` with values `cat`, `dog`, `hare` and `fox`. Open `generators`-table in `prefs.sqlite`. You need to add four rows with `type` equals to `animal` and `value` one of `cat`, `dog`, `hare` and `fox`. That's all. 
 
