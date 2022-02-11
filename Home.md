@@ -396,6 +396,7 @@ recents | Recently opened databased.
 history | Succeeded queries
 gists | User saved queries
 generators | Values for a data generator
+functions | Custom functions
 refs | Quick references. Some of rows are builded automatically by foreign keys.
 disabled | All disabled index and triggers are stored here
 encryption | Encryption profiles for databases
