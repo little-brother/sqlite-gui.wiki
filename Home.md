@@ -493,5 +493,13 @@ Below example for [standard](https://www.sqlite.org/src/dir?ci=tip&name=ext/misc
 This problem occurs for default Code::Block 17 gcc compiler (5.1.0). To build dlls less/without warnings the compiler needs to be updated to [latest version](https://osdn.net/projects/mingw/releases/) (9.2.0). But sometimes that's not enough: there is opinion that antiviruses don't like a non-msvcrt (gcc) entry point.<br>
 It is worth noting: dll with a new unique name makes VirusTotal less suspicious. The next check will use a file hash.
 
+# Third-party software
+* [SQLite](https://sqlite.org/index.html) is a C-language library that implements a small, fast, self-contained, high-reliability, full-featured, SQL database engine
+* [SQLite3 Multiple Ciphers](https://utelle.github.io/SQLite3MultipleCiphers/) implements an encryption extension for SQLite with support for multiple ciphers.
+* [inja](https://github.com/pantor/inja) is a template engine for modern C++, loosely inspired by `Jinja` for Python
+* [JSON for Modern C++](https://github.com/nlohmann/json) is a json library. Used by `inja`.  
+* [pugixml](https://github.com/zeux/pugixml) is a C++ XML processing library
+* Extensions: [vsv](http://www.dessus.com/files/vsv.c), [icu](https://www.mail-archive.com/sqlite-users@mailinglists.sqlite.org/msg30403.html)
+
 # Are you need more topics?
 Get into contact with me by email lb-im@ya.ru
