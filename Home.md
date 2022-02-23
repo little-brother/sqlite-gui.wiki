@@ -76,6 +76,30 @@ select exec('powershell -nologo ""Get-Content ?1""')
 select exec('python ?1.py ?2 ?3')
 ``` 
 At this time only scalar functions are supported.
+
+# Jinja scripting
+The scripting extends SQL by [Jinja](https://en.wikipedia.org/wiki/Jinja_(template_engine))-like templating. This can be especially useful given that SQLite doesn't have any procedural extension. This feature requires [inja]()-extension that, which is distributed separately because experimental. Below are examples of how you can use the scripting. 
+
+```
+{# 1. Common parameters for queries #}
+{% set id = 10 %} 
+select * from books where id = {{ id }};
+select * from orders where book_id = {{ id }};
+
+{# 2. Data generation #}
+{% for i in range(20) %}
+    insert into t (id, value) values ({{ i }}, abs(random() % 10)); 
+{% endfor %}
+
+{# 3. Logic implementation #}
+{% for row in query("select id, fullname, position from employees") %}
+     {% if row.position == "manager" %}
+          -- {{ row.fullname }}
+          select * from orders where employee_id = {{ row.id }};
+     {% endif %}
+{% endfor %}
+```
+
 # Data generator
 You can define your own "type" in a dropdown box on the right side of column name e.g. `animal` with values `cat`, `dog`, `hare` and `fox`. Open `generators`-table in `prefs.sqlite`. You need to add four rows with `type` equals to `animal` and `value` one of `cat`, `dog`, `hare` and `fox`. That's all. 
 
@@ -305,6 +329,18 @@ If cmd starts from `powershell` and `codepage` is empty then `CP437` is used.
   ```
   select exec('powershell -nologo "Get-Content C:/data.txt"');
   select * from exec('powershell Get-Content C:/data.txt -Encoding UTF8', 'CP437');
+  ```
+</details>
+
+
+<details>
+  <summary>inja (custom)</summary>
+This extension is used for scripting features.<br>
+ 
+* **inja(template, arg1, arg2, ...)**<br>
+Parse jinia-like templates.<br>
+  ```
+  select inja('{% for i in range (2) %}select {{ i }}; {% endfor %}'); --> select 1; select 2;
   ```
 </details>
 
