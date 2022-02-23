@@ -100,6 +100,32 @@ select * from orders where book_id = {{ id }};
 {% endfor %}
 ```
 
+<details>
+  <summary>Dive deeper into scripting</summary>
+
+Popular tool [**dbt**](https://docs.getdbt.com/) for data transformation [uses](https://docs.getdbt.com/docs/building-a-dbt-project/jinja-macros) already use this way to extends SQL-scripts. It looks like more convenient that lua-scripting in SQlite Manager or Tcl-scripting in SQLite Studio. The jinja-like templates are widely distributed in many products. The syntax is a very simple and intuitive but expandable.
+
+:warning: `inja`-extension has only a basic support of Jinja templates. There are no filters, macros and some other features yet.
+
+There are only three operators which use `{% ... %}` brackets: `set`, `for` and `if`.
+```
+{# Set local variable; Use double-quote to quote string #}
+{% set name = "Alex" %} 
+
+{# Loop over array or object #}
+{% for i in [3, 4, 5] %} ... {% endfor %}
+{% for key, value in {x: 10, y: 20} %} ... {% endfor %}
+
+{# Conditional #}
+{% if x == 10 %} ... {% else %} ... {% endif %}
+```
+Use `{{ ... }}` to substitute a variable value
+```
+{% set x = 123 %}
+select {{ x }}; --> select 123;
+```
+</details>
+
 # Data generator
 You can define your own "type" in a dropdown box on the right side of column name e.g. `animal` with values `cat`, `dog`, `hare` and `fox`. Open `generators`-table in `prefs.sqlite`. You need to add four rows with `type` equals to `animal` and `value` one of `cat`, `dog`, `hare` and `fox`. That's all. 
 
