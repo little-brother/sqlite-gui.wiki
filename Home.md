@@ -102,7 +102,7 @@ select * from orders where book_id = {{ id }};
 
 <details>
   <summary>Dive deeper into scripting</summary>
-
+<br>
 
 Popular tool [**dbt**](https://docs.getdbt.com/) for data transformation already uses this way to extends SQL-scripts. It looks like more convenient than lua-scripting in SQlite Manager or Tcl-scripting in SQLite Studio. The jinja-like templates are widely distributed in many products because the syntax is a very simple and intuitive but expandable.
 
@@ -116,7 +116,7 @@ select '{{ name }}'; --> select 'Alex'
 
 {# Loop over array or object #}
 {% for i in [3, 4, 5] %} ... {% endfor %}
-{% for key, value in {x: 10, y: 20} %} ... {% endfor %}
+{% for key, value in {"x": 10, "y": 20} %} ... {% endfor %}
 
 {# Conditional #}
 {% if x == 10 %} ... {% else %} ... {% endif %}
