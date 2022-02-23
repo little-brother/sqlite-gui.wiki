@@ -143,13 +143,13 @@ select {{ query_value("insert into t (name) values ('AAA') returning id;") }}; -
 {% set row = query_row("select * from books where id = " + 10) %} {# returns an object #}
 select {{ row.id}}, '{{ row.title }}' as title; --> 10, Catherine Ryan Hyde
 
-{% set dataset = query("select * from books") %} {# returns an array#}
+{% set dataset = query("select * from books") %} {# returns an array #}
 {% for row in dataset %}
     update books set price = price + 10 where id = {{ row.id }};
 {% endfor %}
 ``` 
 ### How it works
-There is no magic. The app read a template from an editor, passes the template to `inja`-function that generating a plain SQL-code and this code is running as usual. Therefore if you need to execute any DML-command that depending on previous steps then you should use `query`, `query_row` and `query_value` instead of plain SQL insertions.
+There is no magic. The app reads a template from an editor, passes the template to `inja`-function that generating a plain SQL-code and this code is running as usual. Therefore if you need to execute any DML-command that depending on previous steps then you should use `query`, `query_row` and `query_value` instead of plain SQL insertions.
 </details>
 
 # Data generator
