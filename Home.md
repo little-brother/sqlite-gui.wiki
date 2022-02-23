@@ -127,11 +127,11 @@ The fourth operator is a `macro` and it can be used as custom function e.g.
 select {{ f(1, 2) }}; --> select 5;
 select {{ f(2, 3) }}; --> select 8;
 ``` 
-Unfortunately `inja`-extension has only a basic support of Jinja templates by a [library](https://github.com/pantor/inja) limitation and it doesn't support macros, filters and some another features yet. But `inja`-extension provides a special function `call` for it:
+Unfortunately `inja`-extension has only a basic support of Jinja templates by a [library](https://github.com/pantor/inja) limitation and it doesn't support macros, filters and some another features yet. But `inja`-extension provides a special function `call(code, data)` for it:
 ```
 {% set f = "{{ a }} + {{ b }} * 2" %}
-select {{ call(f, 1, 2) }}; --> select 5;
-select {{ call(f, 2, 3) }}; --> select 8;
+select {{ call(f, {"a": 1, "b": 2}) }}; --> select 5;
+select {{ call(f, {"a": 2, "b": 3}) }}; --> select 8;
 ``` 
 
 There are 3 another extension-specific functions to fetch data from SQLite to variable
