@@ -106,7 +106,7 @@ select * from orders where book_id = {{ id }};
 
 Popular tool [**dbt**](https://docs.getdbt.com/) for data transformation already uses this way to extends SQL-scripts. It looks like more convenient than lua-scripting in SQlite Manager or Tcl-scripting in SQLite Studio. The jinja-like templates are widely distributed in many products because the syntax is a very simple and intuitive but expandable.
 
-There are only three operators which use `{% ... %}` brackets: `set`, `for` and `if`.
+There are only three operators which use `{% ... %}` braces: `set`, `for` and `if`.
 ```
 {# Set local variable; Use double-quote to quote string #}
 {% set name = "Alex" %} 
@@ -148,8 +148,7 @@ select {{ row.id}}, '{{ row.title }}' as title; --> 10, Catherine Ryan Hyde
     update books set price = price + 10 where id = {{ row.id }};
 {% endfor %}
 ``` 
-### How it works
-There is no magic. The app reads a template from an editor, passes the template to `inja`-function that generating a plain SQL-code and this code is running as usual. Therefore if you need to execute any DML-command that depending on previous steps then you should use `query`, `query_row` and `query_value` instead of plain SQL insertions.
+There is no magic in how it works. The app reads a template from an editor, passes the template to `inja`-function that generating a plain SQL-code and this code is running as usual. Therefore if you need to execute any DML-command that depending on previous steps then you should use `query`, `query_row` and `query_value` instead of plain SQL insertions.
 </details>
 
 # Data generator
