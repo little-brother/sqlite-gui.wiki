@@ -103,9 +103,11 @@ select * from orders where book_id = {{ id }};
 <details>
   <summary>Dive deeper into scripting</summary>
 
-Popular tool [**dbt**](https://docs.getdbt.com/) for data transformation [uses](https://docs.getdbt.com/docs/building-a-dbt-project/jinja-macros) already use this way to extends SQL-scripts. It looks like more convenient that lua-scripting in SQlite Manager or Tcl-scripting in SQLite Studio. The jinja-like templates are widely distributed in many products. The syntax is a very simple and intuitive but expandable.
 
-:warning: `inja`-extension has only a basic support of Jinja templates. There are no filters, macros and some other features yet.
+Popular tool [**dbt**](https://docs.getdbt.com/) for data transformation already uses this way to extends SQL-scripts. It looks like more convenient that lua-scripting in SQlite Manager or Tcl-scripting in SQLite Studio. The jinja-like templates are widely distributed in many products. The syntax is a very simple and intuitive but expandable.
+
+| :warning: `inja`-extension has only a basic support of Jinja templates. There are no filters, macros and some other features yet. |
+|---|
 
 There are only three operators which use `{% ... %}` brackets: `set`, `for` and `if`.
 ```
