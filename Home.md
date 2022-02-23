@@ -104,15 +104,15 @@ select * from orders where book_id = {{ id }};
   <summary>Dive deeper into scripting</summary>
 
 
-Popular tool [**dbt**](https://docs.getdbt.com/) for data transformation already uses this way to extends SQL-scripts. It looks like more convenient that lua-scripting in SQlite Manager or Tcl-scripting in SQLite Studio. The jinja-like templates are widely distributed in many products. The syntax is a very simple and intuitive but expandable.
-
-| :warning: `inja`-extension has only a basic support of Jinja templates. There are no filters, macros and some other features yet. |
-|---|
+Popular tool [**dbt**](https://docs.getdbt.com/) for data transformation already uses this way to extends SQL-scripts. It looks like more convenient than lua-scripting in SQlite Manager or Tcl-scripting in SQLite Studio. The jinja-like templates are widely distributed in many products because the syntax is a very simple and intuitive but expandable.
 
 There are only three operators which use `{% ... %}` brackets: `set`, `for` and `if`.
 ```
 {# Set local variable; Use double-quote to quote string #}
 {% set name = "Alex" %} 
+
+{# And then use {{ ... }} to substitute a variable value #}
+select '{{ name }}'; --> select 'Alex'
 
 {# Loop over array or object #}
 {% for i in [3, 4, 5] %} ... {% endfor %}
@@ -121,11 +121,35 @@ There are only three operators which use `{% ... %}` brackets: `set`, `for` and 
 {# Conditional #}
 {% if x == 10 %} ... {% else %} ... {% endif %}
 ```
-Use `{{ ... }}` to substitute a variable value
+The fourth operator is a `macro` and it can be used as custom function e.g.
 ```
-{% set x = 123 %}
-select {{ x }}; --> select 123;
+{% macro f (a, b) %} {{ a }} + {{ b }} * 2 {% endmacro %}
+select {{ f(1, 2) }}; --> select 5;
+select {{ f(2, 3) }}; --> select 8;
+``` 
+Unfortunately `inja`-extension has only a basic support of Jinja templates by a [library](https://github.com/pantor/inja) limitation and it doesn't support macros, filters and some another features yet. But `inja`-extension provides a special function `call` for it:
 ```
+{% set f = "{{ a }} + {{ b }} * 2" %}
+select {{ call(f, 1, 2) }}; --> select 5;
+select {{ call(f, 2, 3) }}; --> select 8;
+``` 
+
+There are 3 another extension-specific functions to fetch data from SQLite to variable
+```
+{% set val = query_value("select 12 + 3;") %}
+select {{ val }}; --> select 15;
+select {{ query_value("insert into t (name) values ('AAA') returning id;") }}; --> select <auto-id>;
+
+{% set row = query_row("select * from books where id = " + 10) %} {# returns an object #}
+select {{ row.id}}, '{{ row.title }}' as title; --> 10, Catherine Ryan Hyde
+
+{% set dataset = query("select * from books") %} {# returns an array#}
+{% for row in dataset %}
+    update books set price = price + 10 where id = {{ row.id }};
+{% endfor %}
+``` 
+### How it works
+There is no magic. The app read a template from an editor, passes the template to `inja`-function that generating a plain SQL-code and this code is running as usual. Therefore if you need to execute any DML-command that depending on previous steps then you should use `query`, `query_row` and `query_value` instead of plain SQL insertions.
 </details>
 
 # Data generator
