@@ -78,7 +78,7 @@ select exec('python ?1.py ?2 ?3')
 At this time only scalar functions are supported.
 
 # Jinja scripting
-The scripting extends SQL by [Jinja](https://en.wikipedia.org/wiki/Jinja_(template_engine))-like templating. This can be especially useful given that SQLite doesn't have any procedural extension. This feature requires [inja]()-extension that, which is distributed separately because experimental. Below are examples of how you can use the scripting. 
+The scripting extends SQL by [Jinja](https://en.wikipedia.org/wiki/Jinja_(template_engine))-like templating. This can be especially useful given that SQLite doesn't have any procedural extension. This feature requires [inja]()-extension, which is distributed separately because experimental. Below are examples of how you can use the scripting (input the code in an usual SQL editor). 
 
 ```
 {# 1. Common parameters for queries #}
