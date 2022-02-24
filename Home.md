@@ -557,18 +557,20 @@ You can change `prefs`-values via terminal by `.set`-command.
     ```
  * Application
    ```
-   set PATH=C:\mingw64\mingw64\bin;%PATH%
-   mkdir .\bin
-   del .\bin\sqlite-gui.exe
+   mkdir bin
+   mkdir obj
 
-   windres.exe   -J rc -O coff -i D:\CODES\SQLITE~1\src\resource.rc -o obj\Release64\src\resource.res
-   g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c D:\CODES\sqlite-gui\src\dialogs.cpp -o obj\Release64\src\dialogs.o
-   g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c D:\CODES\sqlite-gui\src\http.cpp -o obj\Release64\src\http.o
-   g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c D:\CODES\sqlite-gui\src\main.cpp -o obj\Release64\src\main.o
-   g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c D:\CODES\sqlite-gui\src\prefs.cpp -o obj\Release64\src\prefs.o
-   g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c D:\CODES\sqlite-gui\src\tools.cpp -o obj\Release64\src\tools.o
-   g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c D:\CODES\sqlite-gui\src\utils.cpp -o obj\Release64\src\utils.o
-   g++ -Llib -o bin\Release64\sqlite-gui.exe obj\Release64\src\dialogs.o obj\Release64\src\http.o obj\Release64\src\main.o obj\Release64\src\prefs.o obj\Release64\src\tools.o obj\Release64\src\utils.o  obj\Release64\src\resource.res -static -m32 -s -static -m64  -lgdi32 -luser32 -lkernel32 -lcomctl32 -lgdiplus -lcomdlg32 -lshlwapi -lmsimg32 -lwininet -lws2_32 -lole32 lib\x64\libsqlite3.a -mwindows
+   set PATH=C:\mingw64\mingw64\bin;%PATH%
+   del bin\sqlite-gui.exe
+
+   windres.exe   -J rc -O coff -i src\resource.rc -o obj\resource.res
+   g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\dialogs.cpp -o obj\dialogs.o
+   g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\http.cpp -o obj\http.o
+   g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\main.cpp -o obj\main.o
+   g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\prefs.cpp -o obj\prefs.o
+   g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\tools.cpp -o obj\tools.o
+   g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\utils.cpp -o obj\utils.o
+   g++ -Llib -o bin\sqlite-gui.exe obj\dialogs.o obj\http.o obj\Release64\src\main.o obj\prefs.o obj\tools.o obj\utils.o  obj\resource.res -static -m32 -s -static -m64  -lgdi32 -luser32 -lkernel32 -lcomctl32 -lgdiplus -lcomdlg32 -lshlwapi -lmsimg32 -lwininet -lws2_32 -lole32 lib\x64\libsqlite3.a -mwindows
    ``` 
    or use [Code::Blocks 17](https://sourceforge.net/projects/codeblocks/files/Binaries/17.12/Windows/) with installed [mingw64](https://www.mingw-w64.org/)(MingW-W64-builds). To support Windows 10 `-static` linker flag is required.
 
