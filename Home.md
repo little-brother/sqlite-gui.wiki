@@ -557,8 +557,9 @@ You can change `prefs`-values via terminal by `.set`-command.
     ```
  * Application
    ```
-   set PATH=E:\mingw64\mingw64\bin;%PATH%
-   del .\bin\Release64\sqlite-gui.exe
+   set PATH=C:\mingw64\mingw64\bin;%PATH%
+   mkdir .\bin
+   del .\bin\sqlite-gui.exe
 
    windres.exe   -J rc -O coff -i D:\CODES\SQLITE~1\src\resource.rc -o obj\Release64\src\resource.res
    g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c D:\CODES\sqlite-gui\src\dialogs.cpp -o obj\Release64\src\dialogs.o
