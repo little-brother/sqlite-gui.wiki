@@ -149,6 +149,15 @@ select {{ row.id}}, '{{ row.title }}' as title; --> 10, Catherine Ryan Hyde
 {% endfor %}
 ``` 
 There is no magic in how it works. The app reads a template from an editor, passes the template to `inja`-function that generating a plain SQL-code and this code is running as usual. Therefore if you need to execute any DML-command that depending on previous steps then you should use `query`, `query_row` and `query_value` instead of plain SQL insertions.
+```
+{# Incorrect usage #}
+insert into t (id) values (1);
+{% set id = query_value("select id from t where id = 1") %} {# id will be empty! #}
+
+{# Correct usage #}
+{% set id = query("insert into t (id) values (1) returning id") %}
+```
+
 </details>
 
 # Data generator
