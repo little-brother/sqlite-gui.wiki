@@ -81,7 +81,7 @@ At this time only scalar functions are supported.
 The scripting extends SQL by [Jinja](https://en.wikipedia.org/wiki/Jinja_(template_engine))-like templating. This can be especially useful given that SQLite doesn't have any procedural extension. This feature requires [inja](https://github.com/little-brother/sqlite-gui/releases/download/1.7.0/inja.zip)-extension, which is distributed separately because experimental. Below are examples of how you can use the scripting (input the code as usual in SQL editor). 
 
 ```
-{# 1. Common parameters for queries #}
+{# 1. Share parameters between queries #}
 {% set id = 10 %} 
 select * from books where id = {{ id }};
 select * from orders where book_id = {{ id }};
