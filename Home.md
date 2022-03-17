@@ -153,6 +153,16 @@ select {{ row.id}}, '{{ row.title }}' as title; --> 10, Catherine Ryan Hyde
 {% set row = query_row("select ?1 + ?2 as val;", [12, 3]) %}
 {% set rows = query("select * from books where id = @id", {"@id": 5}) %}
 ``` 
+Also there are 3 helper functions `tojson`, `fromjson` and `quote`
+```
+{% set row = query_row("select ?1 + ?2 as x, ?1 - ?2 as y;", [12, 3]) %}
+select {{ quote(tojson(row)) }}; --> {"x":"15","y":"9"}
+
+{% set books = fromjson(query_value("select books from v_json_orders where id = ?1", 1)) %}
+{% for row in books %}
+select {{ quote(row.title) }} title;
+{% endfor %}
+```
 There is no magic in how it works. The app reads a template from an editor, passes the template to `inja`-function that generating a plain SQL-code and this code is running as usual. Therefore if you need to execute any DML-command that depending on previous steps then you should use `query`, `query_row` and `query_value` instead of plain SQL insertions.
 ```
 {# Incorrect usage #}
