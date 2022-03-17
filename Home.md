@@ -147,6 +147,11 @@ select {{ row.id}}, '{{ row.title }}' as title; --> 10, Catherine Ryan Hyde
 {% for row in dataset %}
     update books set price = price + 10 where id = {{ row.id }};
 {% endfor %}
+
+-- Arguments passing
+{% set val = query_value("select ?1 + ?2;", 12, 3) %}
+{% set row = query_row("select ?1 + ?2 as val;", [12, 3]) %}
+{% set rows = query("select * from books where id = @id", {"@id": 5}) %}
 ``` 
 There is no magic in how it works. The app reads a template from an editor, passes the template to `inja`-function that generating a plain SQL-code and this code is running as usual. Therefore if you need to execute any DML-command that depending on previous steps then you should use `query`, `query_row` and `query_value` instead of plain SQL insertions.
 ```
