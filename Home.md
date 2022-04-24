@@ -47,7 +47,10 @@ dbname | Database filename e.g. test.sqlite
 schema | Schema of `table B`. Usually it is `main`.
 tblname| `Table B` name
 colname| `Table B` colname
-query | Query that will be executed by `Alt + Click`. The first column of query is a caption/title, and anothers are columns from `table A`.<br>Example: `select upper('customers'), * from "main"."customers" t where t."id" = ?1`
+refname| Hint title
+query | Query that will be executed by `Alt + Click`. Commonly the query returns all columns from `table A`.<br>Example: `select * from "main"."customers" t where t."id" = ?1`
+
+:warning: Since version 1.7.2 refs format has been slightly changed. The reference name was moved to `refname` column and the query column should returns only necessary data.
 
 Some of rows was builded automatically by foreign keys references.<br>
 Check [video](https://youtu.be/XL1_lFhzLKo) to see it in action.
