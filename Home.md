@@ -615,6 +615,8 @@ It is worth noting: dll with a new unique name makes VirusTotal less suspicious.
 * [inja](https://github.com/pantor/inja) is a template engine for modern C++, loosely inspired by `Jinja` for Python;
 * [JSON for Modern C++](https://github.com/nlohmann/json) is a json library. Used by `inja`;
 * [pugixml](https://github.com/zeux/pugixml) is a C++ XML processing library;
+* [uthash](http://troydhanson.github.io/uthash/) is C-library for hash-tables. Used by `XML`-plugin;
+* [dmp](https://github.com/little-brother/sqlite-gui/blob/master/include/dmp.h) is modified [diff-match-patch](https://github.com/arrbee/diff-match-patch-c). Used for query comparison;
 * Extensions: [vsv](http://www.dessus.com/files/vsv.c), [icu](https://www.mail-archive.com/sqlite-users@mailinglists.sqlite.org/msg30403.html).
 
 # Are you need more topics?
