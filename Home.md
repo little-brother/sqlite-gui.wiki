@@ -50,10 +50,9 @@ colname| `Table B` colname
 refname| Hint title
 query | Query that will be executed by `Alt + Click`. Commonly the query returns all columns from `table A`.<br>Example: `select * from "main"."customers" t where t."id" = ?1`
 
-:warning: Since version 1.7.2 refs format has been slightly changed. The reference name was moved to `refname` column and the query column should returns only necessary data.
+Some of rows are builded automatically by foreign keys references. Check [video](https://youtu.be/XL1_lFhzLKo) to see it in action.
 
-Some of rows was builded automatically by foreign keys references.<br>
-Check [video](https://youtu.be/XL1_lFhzLKo) to see it in action.
+:warning: Since version 1.7.2 refs format has been slightly changed. The reference name was moved to `refname`-column and the `query`-column should returns only necessary data.
 
 # Query parameters
 In an query literals may be replaced by a parameter that matches one of following templates: `?`, `?N` (e.g. `?1`, `?2`), `:a`, `@b` and `$c`.
