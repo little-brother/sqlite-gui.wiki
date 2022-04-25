@@ -468,7 +468,7 @@ The using multi-thread mode (when each tab uses own connection) allowed to:
 
 :warning: The app uses a one auxilary connection to fetch meta data and to work in tools and a separate connection for each editor tab (include the teminal tab). There are issues related with it: 
 * `attach`, `detach` and `pragma` commands will only affect the tab that called them.
-* each tab (connection) has own `temp`-schema. So if you want share in-memory data between tabs you should use `shared`-schema instead.
+* each tab (connection) has own `temp`-schema. So if you want share in-memory data between tabs you should use `TEMP2`-schema instead.
 
 The another one option to more parallel opportunities is a using [Write-Ahead Logging (WAL)](https://sqlite.org/wal.html). WAL provides more concurrency as readers do not block writers and a writer does not block reader (reading and writing can proceed concurrently). 
 
@@ -516,6 +516,9 @@ encryption | Encryption profiles for databases
 cli | Succeeded queries in a terminal
 diagrams | Table's positions on diagrams
 query_params | The values used for parametrized queries early
+search_history | Last 20 search strings in Search dialogs
+shortcuts | Query shortcuts
+functions | Custom functions
 help | Strings for popup help. 
 
 You can add own strings to `help` table. But don't change existing rows because the table will be updated automatically by new release and you'll lose your changes. The best way to change them or add something is just let me know.
