@@ -644,7 +644,7 @@ Query history|+|-|+
 Parametrized queries|+|-|+
 Edit data in resultset|-|+|+
 BLOB support|+|+|+
-Unique features|<ul><li>Enable/Disable indeces and triggers</li><li>Edit views with instead-of triggers</li><li>Help for standard functions</li><li>Compare query with clipboard</li><li>Colorized data grid by value types</li><li>Scripting</li><li>Terminal</li><li>Web-server</li><li>Pinned resultsets</li><li>Resultset filters</li><li>Resultset transposition</li><li>Resultset comparison</li><li>Show referenced data</li><li>Custom shortcuts</li></ul>|<ul><li>[Database hub](https://dbhub.io/)</li></ul>|<ul><li>Plugins</li></ul>
+Unique features|<ul><li>Enable/Disable indeces and triggers</li><li>Edit views with instead-of triggers</li><li>Help for standard functions</li><li>Compare query with clipboard</li><li>Colorized data grid by value types</li><li>Scripting</li><li>Terminal</li><li>Web-server</li><li>Pinned resultsets</li><li>Resultset filters</li><li>Resultset transposition</li><li>Resultset comparison</li><li>Show referenced data</li><li>Custom shortcuts</li></ul>|<ul><li>[Database hub](https://dbhub.io/)</li></ul>|<ul><li>Plugins</li><li>Themes</li><li>User collations</li></ul>
 
 
 </details>
