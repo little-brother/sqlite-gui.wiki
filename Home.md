@@ -622,5 +622,32 @@ It is worth noting: dll with a new unique name makes VirusTotal less suspicious.
 * [dmp](https://github.com/little-brother/sqlite-gui/blob/master/include/dmp.h) is modified [diff-match-patch](https://github.com/arrbee/diff-match-patch-c). Used for query comparison;
 * Extensions: [vsv](http://www.dessus.com/files/vsv.c), [icu](https://www.mail-archive.com/sqlite-users@mailinglists.sqlite.org/msg30403.html).
 
+# Feature comparison
+<details>
+  <summary>** Draft **</summary>
+
+Feature|sqlite-gui|[DB4S](https://sqlitebrowser.org/)|[Sqlite Studio](https://sqlitestudio.pl/)
+-------|----------|----|-------------
+Syntax highlighting|+|+|+
+Autocomplete |+|+|+
+Edit table structure|-/+|+|+
+Charts|+|+|-
+Edit multiple databases at the same time|+/-|+|+
+Parallel queries|+|+/-|+/-
+User-defined functions|+/-|-|+
+Encrypted database support|+|+|+
+Multi-languages|-|+|+
+Cross-platformed|-|+|+
+Code auto-formatting|+/-|-|+
+Data generator|+|-|+
+Query history|+|-|+
+Parametrized queries|+|-|+
+Edit data in resultset|-|+|+
+BLOB support|+|+|+
+Unique features|<ul><li>Enable/Disable indeces and triggers</li><li>Edit views with instead-of triggers</li><li>Help for standard functions</li><li>Compare query with clipboard</li><li>Colorized data grid by value types</li><li>Scripting</li><li>Terminal</li><li>Web-server</li><li>Pinned resultsets</li><li>Resultset filters</li><li>Resultset transposition</li><li>Resultset comparison</li><li>Show referenced data</li><li>Custom shortcuts</li></ul>|<ul><li>[Database hub](https://dbhub.io/)</li></ul>|<ul><li>Plugins</li></ul>
+
+
+</details>
+
 # Are you need more topics?
 Get into contact with me by email lb-im@ya.ru
