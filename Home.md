@@ -29,10 +29,15 @@ Parametrized queries|+|-|+
 Edit data in resultset|-|+|+
 BLOB support|+|+|+
 Extensions|+|+|+
-Unique features|<ul><li>Enable/Disable indeces and triggers</li><li>Edit views with instead-of triggers</li><li>Help for standard functions</li><li>Compare query with clipboard content</li><li>Colorized data grid by value types</li><li>Scripting</li><li>Terminal</li><li>Web-server</li><li>Pinned resultsets</li><li>Resultset filters</li><li>Resultset transposition</li><li>Resultset comparison</li><li>Show referenced data</li><li>Custom shortcuts</li></ul>|<ul><li>[Database hub](https://dbhub.io/)</li></ul>|<ul><li>Plugins</li><li>Themes</li><li>User collations</li><li>Custom hot keys</li></ul>
+Unique features|<ul><li>Multiple results for one tab</li><li>Pinned resultsets</li><li>Resultset filters</li><li>Resultset transposition</li><li>Resultset comparison</li><li>Show referenced data</li><li>Enable/Disable indeces and triggers</li><li>Edit views with `instead of`-triggers</li><li>Help for standard functions and pragmas</li><li>Compare query with clipboard content</li><li>Colorized data grid by value types</li><li>Scripting</li><li>Terminal mode</li><li>Custom shortcuts</li><li>REST API web-server</li></ul>|<ul><li>[Database hub](https://dbhub.io/)</li></ul>|<ul><li>Plugins</li><li>Themes</li><li>User collations</li><li>Custom hot keys</li></ul>
 
 :information_source: The major disadvantages of sqlite-gui are **bolded**.
 
+Each software use own way to work with data/resultset with over thousands rows:
+* sqlite-gui cuts rows by limit. The default value is `10 000`. Can be increase in settings.
+* DB4S wraps an original query to `with t as (...) limit N offset K` to get data only for a visible part. Plus executes an query to get row count `with t as (...) select count(*) from t`. If the original query is complex (with joins and materialized sub-results), it hit the performance by executing query multiple times.
+  For a simple query e.g. `select * from t where id between 30 and 6000` (without `order`-clause) it's a fastest solution.
+* SQLiteStudio uses the same technique as DB4S for paggination by `1000` rows.
 </details>
 
 # Charts
