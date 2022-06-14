@@ -213,6 +213,25 @@ insert into t (id) values (1);
 
 </details>
 
+<details>
+  <summary>Scripting in a terminal mode</summary>
+
+In this case the script has a different behaviour. It will be evaluated and outputed without executing e.g.
+```
+{# Use additional "-" to remove white-space characters in a result #}
+{% for i in range(3) -%}
+select {{i}};
+{%- for %}
+```
+Returns
+```
+select 1;
+select 2;
+select 3;
+```
+
+</details>
+
 # Data generator
 You can define your own "type" in a dropdown box on the right side of column name e.g. `animal` with values `cat`, `dog`, `hare` and `fox`. Open `generators`-table in `prefs.sqlite`. You need to add four rows with `type` equals to `animal` and `value` one of `cat`, `dog`, `hare` and `fox`. That's all. 
 
