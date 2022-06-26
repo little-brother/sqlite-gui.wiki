@@ -201,6 +201,12 @@ select {{ quote(tojson(row)) }}; --> {"x":"15","y":"9"}
 select {{ quote(row.title) }} title;
 {% endfor %}
 ```
+And one function `raise_error` to stop the script and show a message
+```
+{% if value < 10 %}
+{{ raise_error("Too small") }}
+{% endif %}
+```
 There is no magic in how it works. The app reads a template from an editor, passes the template to `inja`-function that generating a plain SQL-code and this code is running as usual. Therefore if you need to execute any DML-command that depending on previous steps then you should use `query`, `query_row` and `query_value` instead of plain SQL insertions.
 ```
 {# Incorrect usage #}
