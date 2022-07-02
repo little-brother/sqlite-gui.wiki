@@ -29,7 +29,7 @@ Parametrized queries|+|-|+
 Edit data in resultset|-|+|+
 BLOB support|+|+|+
 Extensions|+|+|+
-Unique features|<ul><li>Multiple results for one tab</li><li>Pinned resultsets</li><li>Resultset filters</li><li>Resultset transposition</li><li>Resultset comparison</li><li>Show referenced data</li><li>Enable/Disable indeces and triggers</li><li>Edit views with `instead of`-triggers</li><li>Help for standard functions and pragmas</li><li>Compare query with clipboard content</li><li>Colorized data grid by value types</li><li>Scripting</li><li>Terminal mode</li><li>Custom shortcuts</li><li>REST API web-server</li></ul>|<ul><li>[Database hub](https://dbhub.io/)</li></ul>|<ul><li>Plugins</li><li>Themes</li><li>User collations</li><li>Custom hot keys</li></ul>
+Unique features|<ul><li>Multiple results for one tab</li><li>Pinned resultsets</li><li>Resultset filters</li><li>Resultset transposition</li><li>Resultset heatmap</li><li>Resultset comparison</li><li>Show referenced data</li><li>Enable/Disable indeces and triggers</li><li>Edit views with `instead of`-triggers</li><li>Help for standard functions and pragmas</li><li>Compare query with clipboard content</li><li>Colorized data grid by value types</li><li>Scripting</li><li>Terminal mode</li><li>Custom shortcuts</li><li>REST API web-server</li></ul>|<ul><li>[Database hub](https://dbhub.io/)</li></ul>|<ul><li>Plugins</li><li>Themes</li><li>User collations</li><li>Custom hot keys</li></ul>
 
 :information_source: The major disadvantages of sqlite-gui are **bolded**.
 
