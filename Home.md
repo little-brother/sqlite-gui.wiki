@@ -503,6 +503,8 @@ Parse jinia-like templates.<br>
   ```
 </details>
 
+Check [sqlean](https://github.com/nalgeon/sqlean) project to get another extensions.
+
 # Export/Import data via ODBC
 The app provides easy way to work with external data through ODBC-extension.The extension uses 32-bit drivers and supports only two data types `text` and `numeric` (double). Also each ODBC driver has own oddity/limitation that couldn't be fixed easily. 
 
