@@ -2,9 +2,7 @@
 There are 5 different versions: 32 and 64-bit, with encryption support and without and 64-bit version with scripting/encription.<br>
 The encryption versions use [modified sqlite3.dll](https://utelle.github.io/SQLite3MultipleCiphers/). The no-encryption versions use standard library. Both `sqlite3.dll` libraries are built from source by [mingw64](https://www.mingw-w64.org/)-compiler. The last version contains additional extension `inja.dll`.<br>
 
-32-bit application can be run on both 32 and 64-bit OS system. But Windows 10 64-bit has [incompatible](https://github.com/little-brother/sqlite-gui/issues/25) library for [editor control](https://docs.microsoft.com/en-us/windows/win32/controls/rich-edit-controls). That is why `msftedit.dll` from Windows 7 was added to 32-bit distributives.<br>
-
-64-bit version of the application can have some problems too e.g. [issue #123](https://github.com/little-brother/sqlite-gui/issues/123). Use [`msftedit.dll`](https://github.com/little-brother/sqlite-gui/files/9223764/msftedit.zip) from Window 7 x64 if it necessary.
+Windows 10 has incompatible library (e.g. [#25](https://github.com/little-brother/sqlite-gui/issues/25), [#123](https://github.com/little-brother/sqlite-gui/issues/123), [#125](https://github.com/little-brother/sqlite-gui/issues/125)) for [editor control](https://docs.microsoft.com/en-us/windows/win32/controls/rich-edit-controls). That is why `msftedit.dll` from Windows 7 was added to distributives.<br>
 
 # Feature comparison 
 <details>
@@ -662,7 +660,7 @@ You can change `prefs`-values via terminal by `.set`-command.
    g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\prefs.cpp -o obj\prefs.o
    g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\tools.cpp -o obj\tools.o
    g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\utils.cpp -o obj\utils.o
-   g++ -Llib -o bin\sqlite-gui.exe obj\dialogs.o obj\http.o obj\main.o obj\prefs.o obj\tools.o obj\utils.o  obj\resource.res -static -m32 -s -static -m64  -lgdi32 -luser32 -lkernel32 -lcomctl32 -lgdiplus -lcomdlg32 -lshlwapi -lmsimg32 -lwininet -lws2_32 -lole32 lib\x64\libsqlite3.a -mwindows
+   g++ -Llib -o bin\sqlite-gui.exe obj\dialogs.o obj\http.o obj\main.o obj\prefs.o obj\tools.o obj\utils.o  obj\resource.res -static -m32 -s -static -m64  -lgdi32 -luser32 -lkernel32 -lcomctl32 -lgdiplus -lcomdlg32 -lshlwapi -lmsimg32 -lwininet -lws2_32 -lole32 -luuid lib\x64\libsqlite3.a -mwindows
    ``` 
    or use [Code::Blocks 17](https://sourceforge.net/projects/codeblocks/files/Binaries/17.12/Windows/) with installed [mingw64](https://www.mingw-w64.org/) (MingW-W64-builds). To support Windows 10 `-static` linker flag is required.
 
