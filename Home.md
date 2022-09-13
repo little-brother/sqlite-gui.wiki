@@ -587,8 +587,9 @@ help | Strings for popup help.
 You can add own strings to `help` table. But don't change existing rows because the table will be updated automatically by new release and you'll lose your changes. The best way to change them or add something is just let me know.
 
 Number values of `prefs`-table are stored in memory and overrided on exit. So their editing does not affect.<br>
-You can change `prefs`-values via terminal by `.set`-command.
+You can change `prefs`-values via terminal by `.set`-command e.g. `.set cli-font-size 10`.
 
+<a name="hidden"></a>
 <details>
   <summary>Settings available only through the terminal</summary>
 
