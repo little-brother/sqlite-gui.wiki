@@ -589,10 +589,8 @@ You can add own strings to `help` table. But don't change existing rows because 
 Number values of `prefs`-table are stored in memory and overrided on exit. So their editing does not affect.<br>
 You can change `prefs`-values via terminal. 
 
-## Advanced settings
-There are couple settings which can be changed only in the terminal by `.set`-command e.g. `.set cli-font-size 10`.
-<details>
-  <summary>Settings available only through the terminal</summary>
+### Advanced settings
+There are couple settings which can be changed only trougth the terminal by `.set`-command e.g. `.set cli-font-size 10`.
 
   Option | Default | Description
   ------------ | ---- | ---------
@@ -603,11 +601,8 @@ There are couple settings which can be changed only in the terminal by `.set`-co
   use-legacy-rename | 0 | Equals to `pragma legacy_alter_table = ?1`
   max-column-width | 400 | Max column width in a resultset. Set to `0` to turn off this limitation.
   last-update-check | 0 | Last check date in `YYMMDD`-format
-  help-version | 0 | The value is compared with release on startup.<br>`Help` table will be updated if they are different. 
   http-server-debug | 0 | Debug REST API web server to `http-debug.txt`
-  color-keyword<br>color-function<br>color-quoted<br>color-comment<br>color-parenthesis| 0xC80000<br>0xFF5C00<br>0x00C800<br>0x0000FF<br>0xFFFF7F | The editor's colors in `BGR`-format.  
   format-keyword-case<br>format-function-case| 1 | Define how query formatter works with keywords and functions<br>0 - don't change<br> 1 - use lower case<br> 2 - use upper case
-</details>
 
 # Command line arguments 
   * Open the specified database at startup
