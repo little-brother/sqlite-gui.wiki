@@ -242,7 +242,8 @@ select 3;
 You can define your own "type" in a dropdown box on the right side of column name e.g. `animal` with values `cat`, `dog`, `hare` and `fox`. Open `generators`-table in `prefs.sqlite`. You need to add four rows with `type` equals to `animal` and `value` one of `cat`, `dog`, `hare` and `fox`. That's all. 
 
 # Extensions
-The simplest way to extend SQLite is a using extensions. The application is distributed with a pack of extensions.
+The simplest way to extend SQLite is a using extensions. The application is distributed with a pack of extensions.<br>
+Extensions from `/extensions/vfs` are loaded always regardless of the `Autoload extensions`-option.
 
 <details>
   <summary>Json1 (standard)</summary>
@@ -603,6 +604,8 @@ There are couple settings which can be changed only trougth the terminal by `.se
   last-update-check | 0 | Last check date in `YYMMDD`-format
   http-server-debug | 0 | Debug REST API web server to `http-debug.txt`
   format-keyword-case<br>format-function-case| 1 | Define how query formatter works with keywords and functions<br>0 - don't change<br> 1 - use lower case<br> 2 - use upper case
+  ignore-readonly-prefs | 0 | Don't alert user if prefs.sqlite is read only
+  extended-query-plan   | 0 | Show a full execution plan for an query 
 
 # Command line arguments 
   * Open the specified database at startup
