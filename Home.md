@@ -486,7 +486,7 @@ Parse jinia-like templates.<br>
 <details>
   <summary>Icu (third party)</summary>
 
-  Adds partial support for national symbols.
+  Adds partial support for national symbols by modifiсation `lower` and `upper` functions.
   ```
   select lower('Ы'); --> `ы`
   ```
