@@ -608,6 +608,11 @@ There are couple settings which can be changed only trougth the terminal by `.se
   extended-query-plan   | 0 | Show a full execution plan for an query 
 
 # Command line arguments 
+```
+sqlite-gui [--profile <file>.sqlite] [--readonly] [database [<table or view>]] [--csv-import <input>.csv <tablename>] [--csv-export <output>.csv <query>]
+```
+The order of the individual commands is not important.
+
   * Open the specified database at startup
     ```  
     sqlite-gui D:/databases/bookstore.sqlite 
@@ -618,11 +623,11 @@ There are couple settings which can be changed only trougth the terminal by `.se
     ```
   * Import CSV file with default settings
     ```  
-    sqlite-gui D:/databases/bookstore.sqlite import-csv "D:/data/my file.csv" my_table > import-result.txt
+    sqlite-gui D:/databases/bookstore.sqlite --import-csv "D:/data/my file.csv" my_table > import-result.txt
     ```
   * Export query result to CSV file with default settings
     ```  
-    sqlite-gui D:/databases/bookstore.sqlite export-csv D:/export/books.csv "select * from books" > export-result.txt
+    sqlite-gui D:/databases/bookstore.sqlite --export-csv D:/export/books.csv "select * from books" > export-result.txt
     ```
   Use quotes if a database path or a table name contains a space or another special symbols. 
 
