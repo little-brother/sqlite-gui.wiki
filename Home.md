@@ -613,6 +613,7 @@ sqlite-gui [--profile <file>.sqlite] [--readonly] [database [<table or view>]] [
 ```
 The order of the individual commands is not important.
 
+## Examples
   * Open the specified database at startup
     ```  
     sqlite-gui D:/databases/bookstore.sqlite 
