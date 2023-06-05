@@ -73,7 +73,7 @@ Keep in mind
 * A chart is builded by a grid data and therefore is limited to 10 000 points.
 
 # Pinned resultsets
-You can keep a resultset between queries or even app runs. Just pin a required resultset for it.
+You can keep a resultset between queries or even app runs. Just pin a required resultset for it.<br>
 Use `-- <caption>` before an query to give the pinned tab a special name. 
 
 ![Pinned resultsets](https://raw.githubusercontent.com/little-brother/sqlite-gui/master/resources/pinned_results.png)
