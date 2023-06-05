@@ -78,6 +78,8 @@ Use `-- <caption>` before an query to give the pinned tab a special name.
 
 ![Pinned resultsets](https://raw.githubusercontent.com/little-brother/sqlite-gui/master/resources/pinned_results.png)
 
+The data of resultsets is stored in prefs.sqlite on app closing.
+
 # Quick references
 If you have `id` in `table B` that referenced to a row in an another `table A` then you can view this row by `Alt + Click` with a simple preparation.
 
