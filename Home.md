@@ -254,12 +254,6 @@ The simplest way to extend SQLite is a using extensions. The application is dist
 Extensions from `/extensions/vfs` are loaded always regardless of the `Autoload extensions`-option.
 
 <details>
-  <summary>Json1 (standard)</summary>
-
-  Check documentation [here](https://www.sqlite.org/json1.html). 
-</details>
-
-<details>
   <summary>Regexp (standard)</summary>
 
   Check examples in [the code](https://www.sqlite.org/src/file?name=ext/misc/regexp.c&ci=tip).
@@ -526,6 +520,18 @@ When configuring a 32 bit ODBC datasource for an Excel file created in Microsoft
 * Don't forget remove "Read-only" flag in connection parameters.
 ### CSV
 * The driver works in read-only mode.
+
+# Import Google Spreadsheets
+You need a Google account and Google API key to obtain data from Google Sheets. With this key you can import any **public** sheets. Import non-public sheets requires OAuth2 authorization and it is not currently supported.
+
+Follow the next steps to create API key:
+1. Open [Google console](https://console.cloud.google.com).
+2. Create a new project and select it as Active.
+3. Open `API and Services` and push `+ ENABLE APIS AND SERVICES`.
+4. Find `Google Sheets API`, open it and enable it.
+5. Return on `API and Services` and choose `Credentials`.
+6. Push `+ Create credentials` and choose `API key`.
+7. Additional step: push `Edit` and choose `Restrict key` with `Google Sheets API` only checked.
 
 # Multithreading to execute queries in parallel
 SQLite [supports](https://sqlite.org/threadsafe.html) three different threading modes: single-thread, serialized and multi-thread. The first two imply that an application uses a one (shared) connection to access to a database and all queries are executed sequentially. That is not a problem for simple queries that are usually used. The most popular SQLite tools are using one connection. So their interface will be blocking when you try to execute a longer query and do something else at once e.g.
