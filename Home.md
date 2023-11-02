@@ -492,6 +492,7 @@ Parse jinia-like templates.<br>
   ```
   select lower('Ы'); --> `ы`
   ```
+  You can download SQLite with built-in ICU-support [here](https://github.com/utelle/SQLite3MultipleCiphers/releases).
 </details>
 
 
