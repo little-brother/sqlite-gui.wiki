@@ -1,6 +1,6 @@
 # Distributive versions
-There are 5 different versions: 32 and 64-bit, with encryption support and without and 64-bit version with scripting/encription.<br>
-The encryption versions use [modified sqlite3.dll](https://utelle.github.io/SQLite3MultipleCiphers/). The no-encryption versions use standard library. Both `sqlite3.dll` libraries are built from source by [mingw64](https://www.mingw-w64.org/)-compiler. The last version contains additional extension `inja.dll`.<br>
+There are 4 different versions: 32 and 64-bit, with encryption support and without and 64-bit version with scripting/encription.<br>
+The encryption versions use [modified sqlite3.dll](https://utelle.github.io/SQLite3MultipleCiphers/). The no-encryption versions use standard library. Both `sqlite3.dll` libraries are built from source by [mingw64](https://www.mingw-w64.org/)-compiler.<br>
 
 Windows 10 has incompatible library (e.g. [#25](https://github.com/little-brother/sqlite-gui/issues/25), [#123](https://github.com/little-brother/sqlite-gui/issues/123), [#125](https://github.com/little-brother/sqlite-gui/issues/125)) for [editor control](https://docs.microsoft.com/en-us/windows/win32/controls/rich-edit-controls). That is why `msftedit.dll` from Windows 7 was added to distributives.<br>
 
@@ -76,7 +76,7 @@ Keep in mind
 You can keep a resultset between queries or even app runs. Just pin a required resultset for it.<br>
 Use `-- <caption>` before an query to give the pinned tab a special name. 
 
-![Pinned resultsets](https://raw.githubusercontent.com/little-brother/sqlite-gui/master/resources/pinned_results.png)
+![pinned_results](https://github.com/little-brother/sqlite-gui/assets/20204037/5c548a30-306d-41ca-8023-8b45cdab98a8)
 
 The data of resultsets is stored in prefs.sqlite on app closing.
 
@@ -109,6 +109,9 @@ The binding dialog will be appeared on the query execution.
 # Query shortcuts
 You can create shortcuts for commonly used queries in editor. There are three predefined shortcuts: `Alt + F1` returns a table info, `Ctrl + 1` - first 100 rows and `Ctrl + 2` - row count. You can create new shortcuts for your own queries or redefine these by `Query` > `Shortcuts` in the main menu. After you hit a shortcut keys, application will get selection (or word under caret), substitute the selection instead of `$SUB$` and execute the resulting query. Herewith, the text in the editor will not be changed.<br>
 Check [the next video](https://www.youtube.com/watch?v=O7H4AgDIS4Y) for SSMS with the similar feature, if you have any questions.
+
+# Cross database queries
+Typically, if you want to work with data from non-SQLite sources, you should export the data as `csv` and then import it into a database. In some cases you can use virtual tables e.g. [`vsv`](https://github.com/little-brother/sqlite-extensions/tree/main/vsv) for csv and tsv files or [`xlite`](https://github.com/x2bool/xlite) for Excel and Open Document. sqlite-gui provides another way for it using [`odbc`](https://github.com/little-brother/sqlite-extensions/tree/main/odbc)-extension. You should choose `Database` > `Attach database by ODBC` and specify ODBC-connection parameters. Under hood the app attachs a new in-memory database, then scan ODBC source for a table list and finally create virtual tables there that reflect remote data as usual table. Due limitation of odbc-extension and ODBC-drivers themself, virtual tables will be read-only. No changes are made in the original database.
 
 # Custom functions
 These functions are allowed to extend SQLite within the application. Each function has a name and a SQL code implementation (`select`-statement with one returning value). Use `?1`, `?2`, ... as function arguments e.g.
@@ -249,265 +252,21 @@ select 3;
 # Data generator
 You can define your own "type" in a dropdown box on the right side of column name e.g. `animal` with values `cat`, `dog`, `hare` and `fox`. Open `generators`-table in `prefs.sqlite`. You need to add four rows with `type` equals to `animal` and `value` one of `cat`, `dog`, `hare` and `fox`. That's all. 
 
-# Extensions
-The simplest way to extend SQLite is a using extensions. The application is distributed with a pack of extensions.<br>
-Extensions from `/extensions/vfs` are loaded always regardless of the `Autoload extensions`-option.
+# Extension manager
+The simplest way to extend SQLite is a using extensions. The application has an extension manager which uses own repository - https://github.com/little-brother/sqlite-extensions. The repository provides binaries, help/info files and optionally source codes.<br>
 
 <details>
-  <summary>Regexp (standard)</summary>
+  <summary>Virus warnings for extension binaries</summary>
+<br>
 
-  Check examples in [the code](https://www.sqlite.org/src/file?name=ext/misc/regexp.c&ci=tip).
+Some antiviruses [don't like](https://stackoverflow.com/questions/62364507/compiled-c-executable-is-detected-as-a-virus-by-windows-defender) a small exe/dlls. These are a known issues [1](https://github.com/little-brother/sqlite-gui/issues/3), [2](https://github.com/little-brother/sqlite-gui/issues/75). <br>
+Below example for [standard](https://www.sqlite.org/src/dir?ci=tip&name=ext/misc) SQLite extensions are builded by `gcc -I ../include -shared x.c -o x.dll -s`
+* [series.dll](https://www.virustotal.com/gui/file/51ad7435b59bde8692b49260a1c29928ee3a4a65bf57818ac8ad0bd5d7fe279e/detection) - 15 warnings
+* [uuid.dll](https://www.virustotal.com/gui/file/0e3dfbc81f8969bec128c8b4bdd3059f7b0442fd827543856d1f21e953b81def/detection) - 37 warnings
+
+This problem occurs for default Code::Block 17 gcc compiler (5.1.0). To build dlls less/without warnings the compiler needs to be updated to [latest version](https://osdn.net/projects/mingw/releases/) (9.2.0). But sometimes that's not enough: there is opinion that antiviruses don't like a non-msvcrt (gcc) entry point.<br>
+It is worth noting: dll with a new unique name makes VirusTotal less suspicious. The next check will use a file hash.
 </details>
-
-<details>
-  <summary>Fileio (standard)</summary>
-
-  Implements SQL functions `readfile` and `writefile`, and eponymous virtual type `fsdir`. 
-  ```
-  select readfile('D:/data/1.txt')
-  select writefile('D:/data/' || id, data) from myblobs
-  select * from dsdir('D:/data')
-  ```
-</details>
-
-<details>
-  <summary>Series (standard)</summary>
-
-  Provides a one table function `generate_series`
-  ```
-  select * from generate_series(0, 100, 5)
-  ```
-</details>
-
-<details>
-  <summary>Uuid (standard)</summary>
-
-  [Implements](https://www.sqlite.org/src/file?name=ext/misc/uuid.c&ci=tip) `uuid()`, `uuid_str(X)` and `uuid_blob(X)` functions that handling RFC-4122 UUIDs.
-</details>
-
-<details>
-  <summary>Ora (custom)</summary>
-
-* **rownum (startBy)**<br>
-  Returns a row number starting from a passed argument
-  ```
-  select *, rownum(0) from mytable
-  ```
-
-* **concat (str1, str2, ...)**<br>
-  Concatenates strings. Equals to str1 || str2 || ...
-  ```
-  select concat(str1, str2, str3) from mytable
-  ```
-
-* **decode (expr, key1, value1, ke2, value2, ..., defValue)**<br>
-  Compares expr to each key one by one. If expr is equal to a key, then returns the corresponding value.<br> 
-  If no match is found, then returns defValue. If defValue is omitted, then returns null.
-  ```
-  decode(1 < 2, false, 'NO', true, 'YES', '???') --> YES
-  decode(1 > 2, false, 'NO', true, 'YES', '???') --> NO
-  ```
-
-* **crc32 (str)**<br>
-  Calculate crc32 checksum
-
-* **md5 (str)**<br>
-  Calculate md5 checksum
-
-* **base64_encode (str)**<br>
-  Encodes the given string with base64.
-  ```
-  select base64_encode('foobar') --> Zm9vYmFy
-  ```
-
-* **base64_decode (str)**<br>
-  Decodes a base64 encoded string.
-  ```
-  select base64_encode('Zm9vYmFy') --> foobar
-  ```
-
-* **strpart (str, delimiter, partno)**<br>
-  Returns substring for a delimiter and a part number
-  ```
-  select strpart('ab-cd-ef', '-', 2); --> cd
-  select strpart('20.01.2021', '.', 3); --> 2021
-  select strpart('20-01.2021', '-.', -1); --> 2021
-  ```
-* **conv (num, from_base, to_base)**<br>
-  Converts a number from one numeric base number system to another numeric base number system. 
-  After the conversion, the function returns a string representation of the number.
-  The minimum base is 2 and the maximum base is 36.
-  Only positive numbers are supported.
-  ```
-  select conv(15, 10, 2) --> 1111
-  ```
-* **tosize (nBytes)**<br>
-  Returns a human readable size
-  ```
-  select tosize(1024) --> 1.00KB
-  select tosize(2 * 1024 * 1024) --> 2.00MB
-  ```
-* **levenshtein(str1, str2)**<br>
-  Calculates [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance) between two strings
-  ```
-  select levenshtein('9128 LEEWARD CIR, INDIANAPOLIS, IN', upper('9128 Leeward Circle, Indianapolis, IN')) --> 3
-  ```
-</details>
-
-<details>
-  <summary>XML (custom)</summary>
-Implements functions are useful for managing XML content stored in an SQLite database as text. Uses <a href="https://en.wikipedia.org/wiki/XPath#Syntax_and_semantics_(XPath_1.0)">XPath 1.0</a> to obtain a data.<br>
-
-* **xml_valid(xml)**<br>
-Returns 1 if the argument is well-formed XML and 0, otherwise.<br>
-  ```
-  select xml_valid('<a>A</a>'); --> 1
-  select xml_valid('<a>A/a>'); --> 0
-  ```
-
-* **xml_extract(xml, xpath, delim = "")**<br>
-Extracts a node content or an attribute value.<br>
-  ```
-  select xml_extract('<a>A</a>', 'a'); --> <a>A</a>
-  select xml_extract('<a>A</a>', 'a/text()'); --> A
-  select xml_extract('<a>A</a><a>B</a>', 'a/text()', ','); --> A,B
-  select xml_extract('<a id = "1">A</a>', 'a/@id'); --> 1
-  ```
-
-* **xml_append(xml, xpath, insertion, pos = after)**<br>
-Appends a node or an attribute based on the pos (one of `first`, `before`, `after`, `last`, `child` or `child first`/`child last`).<br>
-The `child` is ignored for the attribute. The insertion should be valid (there is no check).<br>
-  ```
-  select xml_append('<a>A</a><a>B</a><a>C</a>', 'a[2]', '<b>D</b>', 'after') xml; 
-  --> <a>A</a><a>B</a><b>D</b><a>C</a>
- 
-  select xml_append('<a>A</a><a>B</a><a>C</a>', 'a[2]', '<b>D</b>', 'child') xml; 
-  --> <a>A</a><a>B<b>D</b></a><a>C</a>
- 
-  select xml_append('<a>A</a><a id="1">B</a><a id="2">C</a>', 'a/@id', 'x="2"', 'first') xml; 
-  --> <a>A</a><a x="2" id="1">B</a><a x="2" id="2">C</a>
-  ```
-
-* **xml_update(xml, xpath, replacement)**<br>
-Updates nodes or attributes. The replacement should be valid (there is no check). If the replacement is `NULL` then the call equals to **xml_remove(xml, path)**.<br>
-  ```
-  select xml_update('<a>A</a><a id="1">B</a><a id="2">C</a>', 'a[2]', '<b>D</b>');
-  --> <a>A</a><b>D</b><a id="2">C</a>
-
-  select xml_update('<a>A</a><a id="1">B</a><a id="2">C</a>', 'a/@id', '3');
-  --> <a>A</a><a id="3">B</a><a id="3">C</a>
-  ```
-
-* **xml_remove(xml, xpath)**<br>
-Remove nodes or attributes.<br>
-  ```
-  select xml_remove('<a>A</a><a id="1">B</a><a id="2">C</a>', 'a[2]');
-  --> <a>A</a><a id="2">C</a>
-
-  select xml_remove('<a>A</a><a id="1">B</a><a id="2">C</a>', 'a/@id');
-  --> <a>A</a><a>B</a><a>C</a>
-  ``` 
-		
-* **xml_each(xml, xpath)**<br>
-It's a table-valued function.<br>
-  ```
-  select * from xml_each('<a>A</a><a>B</a><a>C</a>', 'a/text()'); --> Three rows: A, B and C
-  ```
-
-
-  :information_source: You can use `exec`-extension to import XML data from files
-  ```
-  create table xmlData as 
-  select line file, exec('powershell Get-Content D:/xmlFolder/' || line || ' -Encoding UTF8') xml
-  from exec('powershell Get-ChildItem -Path D:/xmlFolder -Name')
-  -- or 'powershell Get-ChildItem -Path D:/xmlFolder -recurse | select fullname -expandproperty fullname'
-  ```
-</details>
-
-<details>
-  <summary>ODBC (custom)</summary>
-This extension uses to work with an external data.<br>
-
-* **odbc_read(connectionString, query, target)**<br>
-  Read data via ODBC from external source and write it to SQLite table. If the target table doesn't exist, it'll be created.<br>
-  Use `TABLES` as the query to obtain a table list.
-  ```
-  select odbc_read('Driver={Microsoft Text Driver (*.txt; *.csv)};Dbq=D:/csv/', 'select * from animals.csv', 'animals')
-  ```
-
-* **odbc_write(query, connectionString, target)**<br>
-  Upload an query resultset from SQLite to external database. The target table must exists.
-  ```
-  select odbc_write('select * from animals where family = "Felidae"', 'DSN=Zoo.mdb', 'cats')
-  ```
-
-* **odbc_query(connectionString, query)**<br>
-  Execute an query on external database e.g. to create or purge a target table.<br>
-  ```
-  select odbc_query('DSN=Zoo', 'create table cats (id integer, name varchar2(50))')
-  ```
-
-* **odbc_dsn()**<br>
-  Returns local DSN list as json array: `{"result": ["MyData", "Csv", ...], ...}`
-  ```
-  select odbc_dsn()
-  ```
-
-Remarks
-* A result of a function is a json: `{"result": "ok", ...}` on done and `{"error": "<msg>"}` on error.
-* Use 32bit ODBC manager `C:\Windows\SysWOW64\odbcad32.exe` to define a local DSN.
-* You should install appropriate ODBC driver to gain access to [MySQL](https://dev.mysql.com/downloads/connector/odbc/), [PosgreSQL](https://odbc.postgresql.org/), [Mongo](https://github.com/mongodb/mongo-odbc-driver/releases), etc.
-</details>
-
-<details>
-  <summary>Exec (custom)</summary>
-This extension is used to run any external app and grab its output e.g. get remote data by <code>curl</code>.<br>
- 
-* **exec(cmd, codepage = 'UTF16')**<br>
-Executes shell command and returns console output as result.<br>
-`Codepage` defines code page of command output and is a one of: `ANSI`, `CP437`, `UTF7`, `UTF8`, `UTF16`.
-If cmd starts from `powershell` and `codepage` is empty then `CP437` is used.
-  ```
-  select exec('powershell -nologo "Get-Content C:/data.txt"');
-  select * from exec('powershell Get-Content C:/data.txt -Encoding UTF8', 'CP437');
-  ```
-</details>
-
-
-<details>
-  <summary>inja (custom)</summary>
-This extension is used for scripting features.<br>
- 
-* **inja(template, arg1, arg2, ...)**<br>
-Parse jinia-like templates.<br>
-  ```
-  select inja('{% for i in range (2) %}select {{ i }}; {% endfor %}'); --> select 1; select 2;
-  ```
-</details>
-
-<details>
-  <summary>Icu (third party)</summary>
-
-  Adds partial support for national symbols by modifiсation `lower` and `upper` functions.
-  ```
-  select lower('Ы'); --> `ы`
-  ```
-  You can download SQLite with built-in ICU-support [here](https://github.com/utelle/SQLite3MultipleCiphers/releases).
-</details>
-
-
-<details>
-  <summary>Vsv (third party)</summary>
-
-  SQLite virtual table for reading VSV (Variably Separated Values), which are like CSV files, but subtly different.<br>
-  Check [source](https://github.com/little-brother/sqlite-gui/blob/master/extensions/vsv.c) to get more details.
-  ```
-  create virtual table temp.vsv using vsv(...);
-  select * from vsv;
-  ```
-</details>
-
-Check [sqlean](https://github.com/nalgeon/sqlean) project to get more extensions.
 
 # Export/Import data via ODBC
 The app provides easy way to work with external data through ODBC-extension.The extension uses 32-bit drivers and supports only two data types `text` and `numeric` (double). Also each ODBC driver has own oddity/limitation that couldn't be fixed easily. 
@@ -662,12 +421,6 @@ The order of the individual commands is not important.
     dlltool -d sqlite3.def -l libsqlite3.a -D sqlite3.dll
     copy libsqlite3.a lib/libsqlite3.a
     ```
- * Extensions e.g. `json1` (pure-C) or `xml` (C++)
-    ```
-    cd extensions
-    gcc -I ../include -shared json1.c -o json1.dll -s -static-libgcc
-    g++ -I ../include -shared xml.cpp ../include/pugixml.cpp -o xml.dll -s -static -DPUGIXML_NO_STL -Os
-    ```
  * Application x64
    ```
    mkdir bin
@@ -676,35 +429,22 @@ The order of the individual commands is not important.
    set PATH=C:\mingw64\mingw64\bin;%PATH%
    del bin\sqlite-gui.exe
 
-   windres.exe   -J rc -O coff -i src\resource.rc -o obj\resource.res
-   g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\dialogs.cpp -o obj\dialogs.o
-   g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\http.cpp -o obj\http.o
-   g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\main.cpp -o obj\main.o
-   g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\prefs.cpp -o obj\prefs.o
-   g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\tools.cpp -o obj\tools.o
-   g++ -Wall -std=c++11 -m32 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0501 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\utils.cpp -o obj\utils.o
-   g++ -Llib -o bin\sqlite-gui.exe obj\dialogs.o obj\http.o obj\main.o obj\prefs.o obj\tools.o obj\utils.o  obj\resource.res -static -m32 -s -static -m64  -lgdi32 -luser32 -lkernel32 -lcomctl32 -lgdiplus -lcomdlg32 -lshlwapi -lmsimg32 -lwininet -lws2_32 -lole32 -luuid lib\x64\libsqlite3.a -mwindows
+   windres.exe -J rc -O coff -i src\resource.rc -o obj\resource.res
+   g++ -Wall -std=c++11 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0600 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\dbutils.cpp -o obj\dbutils.o
+   g++ -Wall -std=c++11 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0600 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\dialogs.cpp -o obj\dialogs.o
+   g++ -Wall -std=c++11 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0600 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\http.cpp -o obj\http.o
+   g++ -Wall -std=c++11 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0600 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\main.cpp -o obj\main.o
+   g++ -Wall -std=c++11 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0600 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\prefs.cpp -o obj\prefs.o
+   g++ -Wall -std=c++11 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0600 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\tools.cpp -o obj\tools.o
+   g++ -Wall -std=c++11 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0600 -Os -std=c++11 -m64 -U__STRICT_ANSI__ -Iinclude -c src\utils.cpp -o obj\utils.o
+   g++ -Llib -o bin\sqlite-gui.exe obj\dbutils.o obj\dialogs.o obj\http.o obj\main.o obj\prefs.o obj\tools.o obj\utils.o obj\resource.res -static -m32 -s -static -m64  -lgdi32 -luser32 -lkernel32 -lcomctl32 -lgdiplus -lcomdlg32 -lshlwapi -lmsimg32 -lwininet -lws2_32 -lole32 -luuid lib\x64\libsqlite3.a -mwindows
    ``` 
    or use [Code::Blocks 17](https://sourceforge.net/projects/codeblocks/files/Binaries/17.12/Windows/) with installed [mingw64](https://www.mingw-w64.org/) (MingW-W64-builds). To support Windows 10 `-static` linker flag is required.
-
-# Virus warnings
-Some antiviruses [don't like](https://stackoverflow.com/questions/62364507/compiled-c-executable-is-detected-as-a-virus-by-windows-defender) a small exe/dlls. These are a known issues [1](https://github.com/little-brother/sqlite-gui/issues/3), [2](https://github.com/little-brother/sqlite-gui/issues/75). <br>
-Below example for [standard](https://www.sqlite.org/src/dir?ci=tip&name=ext/misc) SQLite extensions are builded by `gcc -I ../include -shared x.c -o x.dll -s`
-* [series.dll](https://www.virustotal.com/gui/file/51ad7435b59bde8692b49260a1c29928ee3a4a65bf57818ac8ad0bd5d7fe279e/detection) - 15 warnings
-* [uuid.dll](https://www.virustotal.com/gui/file/0e3dfbc81f8969bec128c8b4bdd3059f7b0442fd827543856d1f21e953b81def/detection) - 37 warnings
-
-This problem occurs for default Code::Block 17 gcc compiler (5.1.0). To build dlls less/without warnings the compiler needs to be updated to [latest version](https://osdn.net/projects/mingw/releases/) (9.2.0). But sometimes that's not enough: there is opinion that antiviruses don't like a non-msvcrt (gcc) entry point.<br>
-It is worth noting: dll with a new unique name makes VirusTotal less suspicious. The next check will use a file hash.
 
 # Third-party software
 * [SQLite](https://sqlite.org/index.html) is a C-language library that implements a small, fast, self-contained, high-reliability, full-featured, SQL database engine;
 * [SQLite3 Multiple Ciphers](https://utelle.github.io/SQLite3MultipleCiphers/) implements an encryption extension for SQLite with support for multiple ciphers;
-* [inja](https://github.com/pantor/inja) is a template engine for modern C++, loosely inspired by `Jinja` for Python;
-* [JSON for Modern C++](https://github.com/nlohmann/json) is a json library. Used by `inja`;
-* [pugixml](https://github.com/zeux/pugixml) is a C++ XML processing library;
-* [uthash](http://troydhanson.github.io/uthash/) is C-library for hash-tables. Used by `XML`-plugin;
-* [dmp](https://github.com/little-brother/sqlite-gui/blob/master/include/dmp.h) is modified [diff-match-patch](https://github.com/arrbee/diff-match-patch-c). Used for query comparison;
-* Extensions: [vsv](http://www.dessus.com/files/vsv.c), [icu](https://www.mail-archive.com/sqlite-users@mailinglists.sqlite.org/msg30403.html).
+* [dmp](https://github.com/little-brother/sqlite-gui/blob/master/include/dmp.h) is modified [diff-match-patch](https://github.com/arrbee/diff-match-patch-c). Used for query comparison.
 
 # Are you need more topics?
 Get into contact with me by email lb-im@ya.ru
