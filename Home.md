@@ -1,6 +1,6 @@
 # Distributive versions
 There are 4 different versions: 32 and 64-bit, with encryption support and without and 64-bit version with scripting/encription.<br>
-The encryption versions use [modified sqlite3.dll](https://utelle.github.io/SQLite3MultipleCiphers/). The no-encryption versions use standard library. Both `sqlite3.dll` libraries are built from source by [mingw64](https://www.mingw-w64.org/)-compiler.<br>
+The encryption versions use modified sqlite3.dll from [SQLite3 Multiple Ciphers](https://utelle.github.io/SQLite3MultipleCiphers/). The no-encryption versions use standard library. Both `sqlite3.dll` libraries are built from source by [mingw64](https://www.mingw-w64.org/)-compiler.<br>
 
 Windows 10 has incompatible library (e.g. [#25](https://github.com/little-brother/sqlite-gui/issues/25), [#123](https://github.com/little-brother/sqlite-gui/issues/123), [#125](https://github.com/little-brother/sqlite-gui/issues/125)) for [editor control](https://docs.microsoft.com/en-us/windows/win32/controls/rich-edit-controls). That is why `msftedit.dll` from Windows 7 was added to distributives.<br>
 
@@ -440,11 +440,6 @@ The order of the individual commands is not important.
    g++ -Llib -o bin\sqlite-gui.exe obj\dbutils.o obj\dialogs.o obj\http.o obj\main.o obj\prefs.o obj\tools.o obj\utils.o obj\resource.res -static -m32 -s -static -m64  -lgdi32 -luser32 -lkernel32 -lcomctl32 -lgdiplus -lcomdlg32 -lshlwapi -lmsimg32 -lwininet -lws2_32 -lole32 -luuid lib\x64\libsqlite3.a -mwindows
    ``` 
    or use [Code::Blocks 17](https://sourceforge.net/projects/codeblocks/files/Binaries/17.12/Windows/) with installed [mingw64](https://www.mingw-w64.org/) (MingW-W64-builds). To support Windows 10 `-static` linker flag is required.
-
-# Third-party software
-* [SQLite](https://sqlite.org/index.html) is a C-language library that implements a small, fast, self-contained, high-reliability, full-featured, SQL database engine;
-* [SQLite3 Multiple Ciphers](https://utelle.github.io/SQLite3MultipleCiphers/) implements an encryption extension for SQLite with support for multiple ciphers;
-* [dmp](https://github.com/little-brother/sqlite-gui/blob/master/include/dmp.h) is modified [diff-match-patch](https://github.com/arrbee/diff-match-patch-c). Used for query comparison.
 
 # Are you need more topics?
 Get into contact with me by email lb-im@ya.ru
