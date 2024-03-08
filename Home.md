@@ -111,12 +111,13 @@ You can create shortcuts for commonly used queries in editor. There are three pr
 Check [the next video](https://www.youtube.com/watch?v=O7H4AgDIS4Y) for SSMS with the similar feature, if you have any questions.
 
 # Cross database queries
-Typically, if you want to work with data from non-SQLite sources, you should export the data as `csv` and then import it into a database. In some cases you can use virtual tables e.g. [`vsv`](https://github.com/little-brother/sqlite-extensions/tree/main/vsv) for csv and tsv files or [`xlite`](https://github.com/x2bool/xlite) for Excel and Open Document. sqlite-gui provides another way for it using [`odbc`](https://github.com/little-brother/sqlite-extensions/tree/main/odbc)-extension. You should choose `Database` > `Attach database by ODBC` and specify ODBC-connection parameters ([video example](https://www.youtube.com/watch?v=2tmPtnUo8PM)). Underhood the app attachs a new in-memory database, then scan ODBC source for a table list and finally create virtual tables one-by-one that present remote data as usual tables. No changes are made in the original database. You can attach several heterogeneous sources to execute queries over them all.
+Typically, if you want to work with data from non-SQLite sources, you should export the data as `csv` and then import it into a database. In some cases you can use virtual tables e.g. [`vsv`](https://github.com/little-brother/sqlite-extensions/tree/main/vsv) for csv and tsv files or [`xlite`](https://github.com/x2bool/xlite) for Excel and Open Document. sqlite-gui provides another way for it using [`odbc`](https://github.com/little-brother/sqlite-extensions/tree/main/odbc)-extension. You should choose `Database` > `Attach database by ODBC` and specify [ODBC](https://en.wikipedia.org/wiki/Open_Database_Connectivity)-connection parameters ([video example](https://www.youtube.com/watch?v=2tmPtnUo8PM)). Underhood the app attachs a new in-memory database, then scan ODBC source for a table list and finally create virtual tables one-by-one that present remote data as usual tables. No changes are made in the original database. You can attach several heterogeneous sources to execute queries over them all.
+
+![odbc](https://github.com/little-brother/sqlite-gui/assets/20204037/64b4d6f1-34c8-4dd7-8077-94781f76cb6f)<br>
+Before you attach an external source, you need to install an appropriate ODBC driver. The list of ODBC drivers can be found here - https://wiki.python.org/moin/ODBCDrivers. Usually Windows already has drivers for Excel, Access and MS SQL Server. The connection examples for various databases are here - http://connectionstrings.com 
+
 
 The main disadvantages are ODBC-slowness and simplicity `odbc`-extension that ignoring any source indexes and any other optimizations. Most likely, large queries over 100K+ rows will take a long time to complete. The solution is to create views (if it possible) that make all hard work on a source. Also due limitation of `odbc`-extension and ODBC-drivers themself, odbc virtual tables are read-only.
-
-You can find a list of ODBC drivers here - https://wiki.python.org/moin/ODBCDrivers <br>
-The connection examples for various databases are here - http://connectionstrings.com 
 
 # Custom functions
 These functions are allowed to extend SQLite within the application. Each function has a name and a SQL code implementation (`select`-statement with one returning value). Use `?1`, `?2`, ... as function arguments e.g.
