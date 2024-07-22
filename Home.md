@@ -275,7 +275,7 @@ This problem occurs for default Code::Block 17 gcc compiler (5.1.0). To build dl
 It is worth noting: dll with a new unique name makes VirusTotal less suspicious. The next check will use a file hash.
 </details>
 
-## Plugins
+## Viewer plugins
 At this time the application has only one type of plugins to preview values in more human-readable form e.g. to show `json` as a tree. All plugins are stored in https://github.com/little-brother/sqlite-gui-value-viewers. The repository provides binaries, sources and info files.<br>
 
 # Export/Import data via ODBC
