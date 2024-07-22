@@ -416,6 +416,9 @@ The order of the individual commands is not important.
     ```
   Use quotes if a database path or a table name contains a space or another special symbols. 
 
+# Debugging
+Some operations e.g. an query formatting, can crush the application. You can enable `Use logger.exe for debugging` in settings to catch the last before a crush. This text will be especially usefull as a bug report.
+
 # How to build
   * sqlite3.dll + sqlite3.def
     ```
