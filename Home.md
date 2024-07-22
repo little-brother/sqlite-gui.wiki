@@ -260,7 +260,7 @@ You can define your own "type" in a dropdown box on the right side of column nam
 
 # Add-ons
 ## SQLite extensions
-The simplest way to extend SQLite is a using extensions. The application has an extension manager which uses own repository - https://github.com/little-brother/sqlite-extensions. The repository provides binaries, help/info files and optionally source codes.<br>
+The simplest way to extend SQLite is a using extensions. The application has an extension manager which uses own repository https://github.com/little-brother/sqlite-extensions. The repository provides binaries, help/info files and optionally source codes.<br>
 
 <details>
   <summary>Virus warnings for extension binaries</summary>
