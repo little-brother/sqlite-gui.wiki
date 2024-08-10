@@ -278,6 +278,8 @@ It is worth noting: dll with a new unique name makes VirusTotal less suspicious.
 ## Viewer plugins
 At this time the application has only one type of plugins to preview values in more human-readable form e.g. to show `json` as a tree. All plugins are stored in https://github.com/little-brother/sqlite-gui-value-viewers. The repository provides binaries, sources and info files.<br>
 
+![изображение](https://github.com/user-attachments/assets/013ae86b-f737-4b01-b350-3bda39861a8b)
+
 # Export/Import data via ODBC
 The app provides easy way to work with external data through ODBC-extension.The extension uses 32-bit drivers and supports only two data types `text` and `numeric` (double). Also each ODBC driver has own oddity/limitation that couldn't be fixed easily. 
 
