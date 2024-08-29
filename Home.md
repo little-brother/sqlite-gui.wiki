@@ -283,7 +283,7 @@ These plugins are using to preview values in more human-readable form e.g. to sh
 Check [plugin Wiki](https://github.com/little-brother/sqlite-gui-value-viewers/wiki) to get more details. 
 
 ## Column modifier plugins
-Sometimes you may need to slightly transform values in a resultset before analyzing it. Some transformation easily can be implemented as a part of an query, but others aren't e.g. splitting each 3 digits in a number 1234567 to 1 234 567. The solution is a column modifier. It don't change an original dataset and can be reverted at any time. Modifiers can change a text, text and background colors and even entire cell rendering. All plugins are stored in https://github.com/little-brother/sqlite-gui-column-modifiers. The repository provides binaries and sources.<br>
+Sometimes you may need to slightly transform values in a resultset before analyzing it. Some transformation easily can be implemented as a part of an query, but others aren't e.g. splitting each 3 digits in a number 1234567 to 1 234 567. The solution is a column modifier. It doesn't change an original dataset and can be reverted at any time. Modifiers can change a text, text and background colors and even entire cell rendering. All plugins are stored in https://github.com/little-brother/sqlite-gui-column-modifiers. The repository provides binaries and sources.<br>
 
 Any [custom function](https://github.com/little-brother/sqlite-gui/wiki#custom-functions) with a single argument can be used as a column modifier.
 
