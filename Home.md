@@ -275,10 +275,15 @@ This problem occurs for default Code::Block 17 gcc compiler (5.1.0). To build dl
 It is worth noting: dll with a new unique name makes VirusTotal less suspicious. The next check will use a file hash.
 </details>
 
-## Viewer plugins
-At this time the application has only one type of plugins to preview values in more human-readable form e.g. to show `json` as a tree. All plugins are stored in https://github.com/little-brother/sqlite-gui-value-viewers. The repository provides binaries, sources and info files.<br>
+## Value viewer plugins
+These plugins are using to preview values in more human-readable form e.g. to show `json` as a tree. All plugins are stored in https://github.com/little-brother/sqlite-gui-value-viewers. The repository provides binaries, sources and info files.<br>
 
-![изображение](https://github.com/user-attachments/assets/013ae86b-f737-4b01-b350-3bda39861a8b)
+![Value viewer plugin](https://github.com/user-attachments/assets/013ae86b-f737-4b01-b350-3bda39861a8b)
+
+## Column modifier plugins
+Sometimes you may need to slightly transform values in a resultset before analyzing it. Some transformation easily can be implemented as a part of an query, but others aren't e.g. splitting each 3 digits in a number 1234567 to 1 234 567. The solution is a column modifier. It don't change an original dataset and can be reverted at any time. Modifiers can change a text, text and background colors and even entire cell rendering. All plugins are stored in https://github.com/little-brother/sqlite-gui-column-modifiers. The repository provides binaries and sources.<br>
+
+![Column modifier plugin](https://github.com/user-attachments/assets/ba1ae21d-4e2d-4672-8d44-5e817e0ecac6)
 
 # Export/Import data via ODBC
 The app provides easy way to work with external data through ODBC-extension.The extension uses 32-bit drivers and supports only two data types `text` and `numeric` (double). Also each ODBC driver has own oddity/limitation that couldn't be fixed easily. 
