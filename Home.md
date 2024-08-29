@@ -285,7 +285,7 @@ Check [plugin Wiki](https://github.com/little-brother/sqlite-gui-value-viewers/w
 ## Column modifier plugins
 Sometimes you may need to slightly transform values in a resultset before analyzing it. Some transformation easily can be implemented as a part of an query, but others aren't e.g. splitting each 3 digits in a number 1234567 to 1 234 567. The solution is a column modifier. It don't change an original dataset and can be reverted at any time. Modifiers can change a text, text and background colors and even entire cell rendering. All plugins are stored in https://github.com/little-brother/sqlite-gui-column-modifiers. The repository provides binaries and sources.<br>
 
-Any custom function with a single argument can be used as a column modifier.
+Any [custom function](https://github.com/little-brother/sqlite-gui/wiki#custom-functions) with a single argument can be used as a column modifier.
 
 ![Column modifier plugin](https://github.com/user-attachments/assets/ba1ae21d-4e2d-4672-8d44-5e817e0ecac6)
 
