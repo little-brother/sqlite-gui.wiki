@@ -10,12 +10,12 @@ The most popular solutions are [DB Browser for SQLite (DB4S)](https://sqlitebrow
 But if you find UI of these editors are overcomplicated then try sqlite-gui. Despite the fact that sqlite-gui doesn't have some basic features (you can't edit table structure and UI supports only English), it compensates them by many others. 
 
 <details>
-  <summary>How editors work with many rows</summary>
-Each software use own way to work with data/resultset with over thousands rows:
-* sqlite-gui cuts rows by limit. The default value is `10 000`. Can be increase in settings.
-* DB4S wraps an original query to `with t as (...) limit N offset K` to get data only for a visible part. Plus executes an query to get row count `with t as (...) select count(*) from t`. If the original query is complex (with joins and materialized sub-results), it hit the performance by executing query multiple times.
-  For a simple query e.g. `select * from t where id between 30 and 6000` (without `order`-clause) it's a fastest solution.
-* SQLiteStudio uses the same technique as DB4S for paggination by `1000` rows.
+  <summary>Each software use own way to work with data/resultset with over thousands rows</summary>
+
+  * sqlite-gui cuts rows by limit. The default value is `10 000`. Can be increased in settings.
+  * DB4S wraps an original query to `with t as (...) limit N offset K` to get data only for a visible part. Plus executes an query to get row count `with t as (...) select count(*) from t`. If the original query is complex (with joins and materialized sub-results), it hit the performance by executing query multiple times.
+   For a simple query e.g. `select * from t where id between 30 and 6000` (without `order`-clause) it's a fastest solution.
+  * SQLiteStudio uses the same technique as DB4S for paggination by `1000` rows.
 </details>
 
 
