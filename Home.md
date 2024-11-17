@@ -4,42 +4,22 @@ The encryption versions use modified sqlite3.dll from [SQLite3 Multiple Ciphers]
 
 Windows 10 has incompatible library (e.g. [#25](https://github.com/little-brother/sqlite-gui/issues/25), [#123](https://github.com/little-brother/sqlite-gui/issues/123), [#125](https://github.com/little-brother/sqlite-gui/issues/125)) for [editor control](https://docs.microsoft.com/en-us/windows/win32/controls/rich-edit-controls). That is why `msftedit.dll` from Windows 7 was added to distributives.<br>
 
-# Feature comparison 
+# Comparison with another SQLite editors
+The most popular solutions are [DB Browser for SQLite (DB4S)](https://sqlitebrowser.org/) and [Sqlite Studio](https://sqlitestudio.pl/). They both are great, robust and cross-platformed. If you need mostly to edit table data then DB4S is your choice. If you also work with queries, Sqlite Studio is more suitable for you. If you work with another databases e.g. [PostgreSQL](https://www.postgresql.org/) or [MySQL](https://www.mysql.com/) then take a look at [HeidiSQL](https://www.heidisql.com/), [DBeaver](https://dbeaver.io/) and extremely powerfull and paided [DataGrip](https://www.jetbrains.com/datagrip/).
+
+But if you find UI of these editors are overcomplicated then try sqlite-gui. Despite the fact that sqlite-gui doesn't have some basic features (you can't edit table structure and UI supports only English), it compensates them by many others. 
+
 <details>
-  <summary>sqlite-gui vs DB Browser for SQLite vs Sqlite Studio</summary>
-
-<br/>
-
-Feature|sqlite-gui|[DB4S](https://sqlitebrowser.org/)|[Sqlite Studio](https://sqlitestudio.pl/)
--------|----------|----|-------------
-Syntax highlighting|+|+|+
-Autocomplete |+|+|+
-**Edit table structure**|-/+|+|+
-Charts|+|+|-
-Edit multiple databases at the same time|+/-|+|+
-Parallel queries|+|+/-|+/-
-User-defined functions|+/-|-|+
-Encrypted database support|+|+|+
-**Multi-languages**|-|+|+
-**Cross-platformed**|-|+|+
-Code auto-formatting|+/-|-|+
-Data generator|+|-|+
-Query history|+|-|+
-Parametrized queries|+|-|+
-Edit data in resultset|-|+|+
-BLOB support|+|+|+
-Extensions|+|+|+
-Plugins|+-|-|+
-Unique features|<ul><li>Multiple results for one tab</li><li>Pinned resultsets</li><li>Resultset filters</li><li>Resultset transposition</li><li>Resultset heatmap</li><li>Resultset comparison</li><li>Show referenced data</li><li>Enable/Disable indeces and triggers</li><li>Edit views with `instead of`-triggers</li><li>Help for standard functions and pragmas</li><li>Compare query with clipboard content</li><li>Colorized data grid by value types</li><li>Scripting</li><li>Terminal mode</li><li>Custom shortcuts</li><li>REST API web-server</li></ul>|<ul><li>[Database hub](https://dbhub.io/)</li></ul>|<ul><li>Themes</li><li>User collations</li><li>Custom hot keys</li></ul>
-
-:information_source: The major disadvantages of sqlite-gui are **bolded**.
-
+  <summary>How editors work with many rows</summary>
 Each software use own way to work with data/resultset with over thousands rows:
 * sqlite-gui cuts rows by limit. The default value is `10 000`. Can be increase in settings.
 * DB4S wraps an original query to `with t as (...) limit N offset K` to get data only for a visible part. Plus executes an query to get row count `with t as (...) select count(*) from t`. If the original query is complex (with joins and materialized sub-results), it hit the performance by executing query multiple times.
   For a simple query e.g. `select * from t where id between 30 and 6000` (without `order`-clause) it's a fastest solution.
 * SQLiteStudio uses the same technique as DB4S for paggination by `1000` rows.
 </details>
+
+
+If sqlite-gui is not simple enought then try [sqlite-x](https://github.com/little-brother/sqlite-x).
 
 # Charts
 The query result can be viewed as a chart. There are several types of the chart: `lines`, `dots`, `areas`, `histogram` and `bars`. For example, the data below can be viewed as `lines` with `sale_dates` as axis-X and `items` and `revenue` as Y-values or as `bars` group by `city` and bars - `items` and `revenue`.
@@ -82,22 +62,25 @@ Use `-- <caption>` before an query to give the pinned tab a special name.
 The data of resultsets is stored in prefs.sqlite on app closing.
 
 # Quick references
-If you have `id` in `table B` that referenced to a row in an another `table A` then you can view this row by `Alt + Click` with a simple preparation.
 
-Open `refs`-table in `prefs.sqlite` and click by it in an editor.
-
-Column | Description
------------- | -------------
-dbname | Database filename e.g. test.sqlite
-schema | Schema of `table B`. Usually it is `main`.
-tblname| `Table B` name
-colname| `Table B` colname
-refname| Hint title
+If you have `id` in `table B` that referenced to a row in an another `table A` then you can view this row by `Alt + Click`. You can set returned data in `Database` > `Adjust references`-dialog. If you want to set references for attached databases (non-main schemes) then you should edit `refs`-table in `prefs.sqlite` manually.
+  Column | Description
+  ------------ | -------------
+  dbname | Database filename e.g. test.sqlite
+  schema | Schema of `table B`. Usually it is `main`.
+  tblname| `Table B` name
+  colname| `Table B` colname
+  refname| Hint title
 query | Query that will be executed by `Alt + Click`. Commonly the query returns all columns from `table A`.<br>Example: `select * from "main"."customers" t where t."id" = ?1`
 
-Some of rows are builded automatically by foreign keys references. Check [video](https://youtu.be/XL1_lFhzLKo) to see it in action.
+Some of rows are builded automatically by foreign keys references.
 
 :warning: Since version 1.7.2 refs format has been slightly changed. The reference name was moved to `refname`-column and the `query`-column should returns only necessary data.
+
+### Alternative usage
+Let suppose you have table `T` with column `A`. The column contains urls and you want to open them by `Alt + Click`. You should do the next two steps:
+1. Go to `Add-ons` > `SQLite extensions` and install `exec`-extensions.
+2. Go to `Database` > `Adjust references` and set for `T`.`A` the next query `select exec('explorer ?1')`
 
 # Query parameters
 In an query literals may be replaced by a parameter that matches one of following templates: `?`, `?N` (e.g. `?1`, `?2`), `:a`, `@b` and `$c`.
