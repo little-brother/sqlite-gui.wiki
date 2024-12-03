@@ -370,7 +370,7 @@ functions | Custom functions
 help | Strings for popup help. 
 pinned | Pinned objects in the nav tree. 
 pinned_results | Pinned resultsets.
-sheets | Google sheet utls.
+sheets | Google sheet urls.
 
 You can add own strings to `help` table. But don't change existing rows because the table will be updated automatically by new release and you'll lose your changes. The best way to change them or add something is just let me know.
 
