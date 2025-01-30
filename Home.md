@@ -435,7 +435,14 @@ Some operations e.g. an query formatting, can crush the application. You can ena
     ```
     cd include 
     dlltool -d sqlite3.def -l libsqlite3.a -D sqlite3.dll
-    copy libsqlite3.a lib/libsqlite3.a
+    copy libsqlite3.a ..\lib\x64
+    ```
+ * libtinf.a
+    ```
+    cd include 
+    gcc -c -o tinflate.o tinflate.c
+    ar rcs libtinf.a tinflate.o
+    copy libtinf.a ..\lib\x64
     ```
  * Application x64
    ```
