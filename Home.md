@@ -29,7 +29,7 @@ The app use a free [Pollinations.AI](https://github.com/pollinations/pollination
 * Chat with AI.
 
 <details>
-  <summary>Configurate AI</summary>
+  <summary>AI Configuration</summary>
   Coming soon...
 </details>
 
