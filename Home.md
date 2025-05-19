@@ -23,9 +23,10 @@ If sqlite-gui is not simple enought then try [sqlite-x](https://github.com/littl
 
 # AI assistance
 The app use a free [Pollinations.AI](https://github.com/pollinations/pollinations)-service to provide the next AI features:
-* Query and runtime errors explanations
-* Fixing errors in an query
-* Query formatting.
+* Query and runtime errors explanations;
+* Fixing errors in an query;
+* Query formatting;
+* Chat with AI.
 
 <details>
   <summary>Configurate AI/summary>
