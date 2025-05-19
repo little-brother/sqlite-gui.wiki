@@ -21,6 +21,17 @@ But if you find UI of these editors are overcomplicated then try sqlite-gui. Des
 
 If sqlite-gui is not simple enought then try [sqlite-x](https://github.com/little-brother/sqlite-x).
 
+# AI assistance
+The app use a free [Pollinations.AI](https://github.com/pollinations/pollinations)-service to provide the next AI features:
+* Query and runtime errors explanations
+* Fixing errors in an query
+* Query formatting.
+
+<details>
+  <summary>Configurate AI/summary>
+  Coming soon...
+</details>
+
 # Charts
 The query result can be viewed as a chart. There are several types of the chart: `lines`, `dots`, `areas`, `histogram` and `bars`. For example, the data below can be viewed as `lines` with `sale_dates` as axis-X and `items` and `revenue` as Y-values or as `bars` group by `city` and bars - `items` and `revenue`.
 
