@@ -68,6 +68,7 @@ OpenAI-Organization: YOUR_ORG_ID
 OpenAI-Project: $PROJECT_ID
 ```
 You should set it up in `ai_config`-table as a value for `request-headers`-key.
+
 :warning: This feature wasn't tested. If you have some troubles, let me know.
 </details>
 
