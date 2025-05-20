@@ -28,7 +28,7 @@ The app use a free [Pollinations.AI](https://github.com/pollinations/pollination
 * Query formatting;
 * Chat with AI.
 
-![изображение](https://github.com/user-attachments/assets/4dc44b28-731b-48a4-afb9-146a4eafdb9f)
+![изображение](https://github.com/user-attachments/assets/4dc44b28-731b-48a4-afb9-146a4eafdb9f)<br>
 <i>You can enable/disable some features from a statusbar AI-menu.
 
 Most operations require several requests to AI provider, but Pollinations.AI has rate limit as 1 request per 3 sec. So the answers are a little bit slow and sometime the app freezes. For that reason autocomplete by AI is not supported. If you have a paid OpenAI account then you can switch the app to using it.
