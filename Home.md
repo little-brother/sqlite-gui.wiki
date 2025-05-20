@@ -43,6 +43,7 @@ All messages between the app and AI-provider can be found in `ai_messages` in `p
 |---|---|---|
 |ai-model|`openai-large`| Using LLM-model. You can obtain a model list [here](https://text.pollinations.ai/models).|
 |ai-api-url|`text.pollinations.ai/openai`|AI service provider|
+
 | ai-request-attempt-count|3||
 | ai-delay-between-requests|2000|ms|
 | ai-request-timeout|5000|ms. Increase if you have `AI service is unavalable`-error too often.|
@@ -58,6 +59,15 @@ Any interaction starts by sending a system `default-init-prompt`-prompt to defin
 
 If AI has access to the database then you should mention `GET:` and `QUERY:`-marks in AI answers.<br>
 If AI doesn't have access then it's a good idea to pass a list of tables and function as the initial context by `{{TABLES}}` and `{{FUNCTIONS}}`. There is no need to send it if the access is granted because AI model can obtain this data itself from `sqlite_master`-table.
+
+ ### How to change AI service provider
+The app sending OpenAI-compatible requests to url defined by `ai-api-url` in `prefs`-table. [OpenAI requires](https://platform.openai.com/docs/api-reference/authentication) auth information in HTTP-headers.
+```
+Authorization: Bearer $OPENAI_API_KEY
+OpenAI-Organization: YOUR_ORG_ID
+OpenAI-Project: $PROJECT_ID
+```
+You should set it up in `ai_config`-table as a value for `request-headers`-key.
 </details>
 
 # Charts
