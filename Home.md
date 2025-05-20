@@ -28,9 +28,25 @@ The app use a free [Pollinations.AI](https://github.com/pollinations/pollination
 * Query formatting;
 * Chat with AI.
 
+Most operations require several requests to AI provider, but Pollinations.AI has rate limit as 1 request per 3 sec. So the answers are a little bit slow and sometime the app freezes. For that reason autocomplete by AI is not supported. If you have a paid OpenAI account then you can switch the app to using it.
+
+All messages between the app and AI-provider can be found in `ai_messages` in `prefs.sqlite`.
+
 <details>
-  <summary>How to config AI</summary>
-  Coming soon...
+  <summary>How to configurate AI</summary>
+
+  ### Parameters stored in `prefs`-table
+| name |default|description |
+|---|---|---|
+|ai-model|`openai-large`| Using LLM-model|
+|ai-api-url|`text.pollinations.ai/openai`|AI service provider|
+| ai-request-attempt-count|3||
+| ai-delay-between-requests|2000|ms|
+| ai-request-timeout|5000|ms. Increase if you have `AI service is unavalable`-error too often.|
+| ai-fix-attempt-count|3||
+
+### Prompt configuration in `ai_config`-table
+
 </details>
 
 # Charts
