@@ -38,7 +38,7 @@ All messages between the app and AI-provider can be found in `ai_messages` in `p
   ### Parameters stored in `prefs`-table
 | name |default|description |
 |---|---|---|
-|ai-model|`openai-large`| Using LLM-model|
+|ai-model|`openai-large`| Using LLM-model. You can obtain a model list [here](https://text.pollinations.ai/models).|
 |ai-api-url|`text.pollinations.ai/openai`|AI service provider|
 | ai-request-attempt-count|3||
 | ai-delay-between-requests|2000|ms|
