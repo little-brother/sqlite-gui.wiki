@@ -28,6 +28,9 @@ The app use a free [Pollinations.AI](https://github.com/pollinations/pollination
 * Query formatting;
 * Chat with AI.
 
+![изображение](https://github.com/user-attachments/assets/4dc44b28-731b-48a4-afb9-146a4eafdb9f)
+<i>You can enable/disable some features from a statusbar AI-menu.
+
 Most operations require several requests to AI provider, but Pollinations.AI has rate limit as 1 request per 3 sec. So the answers are a little bit slow and sometime the app freezes. For that reason autocomplete by AI is not supported. If you have a paid OpenAI account then you can switch the app to using it.
 
 All messages between the app and AI-provider can be found in `ai_messages` in `prefs.sqlite`.
@@ -46,7 +49,15 @@ All messages between the app and AI-provider can be found in `ai_messages` in `p
 | ai-fix-attempt-count|3||
 
 ### Prompt configuration in `ai_config`-table
+The app uses OpenAI-style interaction with AI. The app can configurate a context by sending `system`-prompts. User's requests are wrapped in a predefined prompts and sent as `user`-messages.<br>
+You can specify prompts for any model. If there is no prompt for a current model then the prompt for `default`-model will be applied.
 
+Prompts are written in English by default and that is why some operation e.g. `Query explanation` returns answers in English. You can rewrite the prompts in your language to get answers in your language but be sure that current LLM-model supports it. The default `openai-large` works perfectly with many languages.
+
+Any interaction starts by sending a system `default-init-prompt`-prompt to define a context. if AI doesn't have access to a database then `default-no-access-init-prompt` are used. You can specify separate init prompts for each of `chat`, `execute`, `explain`, `format` and `fix-error` operations. By default only `chat` has it. The template for `prompt-id` is `<action><-no-access|>-init-prompt`.
+
+If AI has access to the database then you should mention `GET:` and `QUERY:`-marks in AI answers.<br>
+If AI doesn't have access then it's a good idea to pass a list of tables and function as the initial context by `{{TABLES}}` and `{{FUNCTIONS}}`. There is no need to send it if the access is granted because AI model can obtain this data itself from `sqlite_master`-table.
 </details>
 
 # Charts
